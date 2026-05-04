@@ -1,0 +1,26 @@
+{
+  "xp": 325,
+  "level": 2,
+  "levelName": "BA Apprentice",
+  "streak": 1,
+  "lastActive": "2026-05-04",
+  "completedLessons": [
+    "pm-1"
+  ],
+  "completedCases": [],
+  "completedExercises": [],
+  "badges": [
+    {
+      "id": "fast-start",
+      "name": "Fast Start",
+      "icon": "🚀",
+      "desc": "Started with prior knowledge — hit the ground running"
+    },
+    {
+      "id": "process-pioneer",
+      "name": "Process Pioneer",
+      "icon": "🗺️",
+      "desc": "Mastered Process Modeling"
+    }
+  ]
+}

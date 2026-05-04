@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ex-process-map",
+    "module": "process-modeling",
+    "moduleLabel": "Process Modeling",
+    "title": "Map the Coffee Shop",
+    "xp": 125,
+    "estimatedMinutes": 30,
+    "description": "Map the complete customer journey at a busy coffee shop — from entry to exit. Practice identifying steps, decision points, swim lanes, and process improvements.",
+    "objectives": [
+      "Identify process steps from a business scenario",
+      "Recognize decision points and parallel flows",
+      "Assign swim lanes to process steps",
+      "Identify pain points and propose improvements"
+    ],
+    "scenario": "It's 8am at a busy coffee shop. There's a line of customers. A customer walks in, orders a pour-over coffee and a croissant, pays, waits, and eventually leaves. Simple, right? Map it out — you'll discover it's more complex than it looks.",
+    "prompts": [
+      {
+        "label": "Step 1: Map the Core Flow",
+        "question": "Describe every step in the process from when a customer walks into the coffee shop to when they leave with their order. Be specific — imagine you're narrating a video recording of the process.\n\nDon't filter — include every hand-off, wait, and action you can think of.",
+        "hint": "Think about: who does what? What triggers each step? What information moves between people? Consider: greeting, menu review, ordering, payment, order prep, order pickup, quality check..."
+      },
+      {
+        "label": "Step 2: Find the Decision Points",
+        "question": "Looking at your process from Step 1, identify every decision point (gateway in BPMN terms). For each decision point, describe:\n- The question being asked\n- The possible outcomes (branches)\n\nExample: 'Is the item in stock?' → Yes: proceed | No: offer alternative",
+        "hint": "Decision points are places where the flow can go in different directions. Look for questions like 'is X available?', 'does the customer want Y?', 'was the order correct?'"
+      },
+      {
+        "label": "Step 3: Assign Swim Lanes",
+        "question": "If you were drawing a swim lane diagram, what lanes would you create? For each lane:\n1. Name the lane (who/what it represents)\n2. List which steps from Step 1 belong in that lane\n3. Explain why — what makes that role responsible for those steps?",
+        "hint": "A lane typically represents a role or team. Think: Customer, Cashier, Barista — are there others? Remember: a step belongs in the lane of whoever is doing the work."
+      },
+      {
+        "label": "Step 4: Identify Pain Points",
+        "question": "Identify at least one bottleneck and one redundancy in this coffee shop process. For each, describe:\n- What is it exactly?\n- Why is it a problem? (What slows down, fails, or wastes effort?)\n- What causes it?\n- How would you know it's happening? (What's the observable symptom?)",
+        "hint": "Bottleneck = where work piles up waiting. Redundancy = the same thing done more than once unnecessarily. Both show up in every real business process."
+      },
+      {
+        "label": "Step 5: Design the To-Be",
+        "question": "Write your To-Be process description. Based on the pain points you found:\n1. What specific changes would you make to the process?\n2. What benefit does each change provide?\n3. What tradeoffs or risks come with your changes?\n\nBe realistic — a coffee shop has physical constraints, staff limits, and customer expectations.",
+        "hint": "Great To-Be designs remove friction without adding complexity. Consider: mobile ordering, order number systems, better layout, parallel prep. But each 'fix' has a cost — acknowledge it."
+      }
+    ]
+  },
+  {
+    "id": "ex-stakeholder-map",
+    "module": "stakeholder-management",
+    "moduleLabel": "Stakeholder Management",
+    "title": "Stakeholder Detective",
+    "xp": 125,
+    "estimatedMinutes": 30,
+    "description": "A university is building a new Student Information System. Identify ALL stakeholders — including the hidden ones — then analyze their power, interest, and engagement strategy.",
+    "objectives": [
+      "Systematically identify primary, secondary, and hidden stakeholders",
+      "Place stakeholders on a Power/Interest Grid with reasoning",
+      "Predict which stakeholders could derail the project",
+      "Write a targeted communication strategy for key stakeholders"
+    ],
+    "scenario": "A large university is replacing their 20-year-old Student Information System (SIS). The new system will handle: student enrollment & registration, grade management, financial aid tracking, class scheduling, faculty course management, and reporting for accreditation. Budget: $2.5M. Timeline: 18 months.",
+    "prompts": [
+      {
+        "label": "Step 1: Identify Every Stakeholder",
+        "question": "List every stakeholder you can identify for this project. Don't filter — include everyone who could possibly be affected by or have influence over this SIS replacement.\n\nOrganize your list by: Primary (directly use/own the system), Secondary (indirectly affected), Key (high influence over outcome).",
+        "hint": "Common misses: IT security team, disability services office, alumni accessing transcripts, parents of dependent students, adjunct vs. tenure-track faculty, financial aid compliance officers, accreditation bodies, third-party scholarship orgs, students with accessibility needs."
+      },
+      {
+        "label": "Step 2: Power/Interest Grid",
+        "question": "Take your top 8-10 stakeholders and place them on a Power/Interest Grid. For each one:\n- Which quadrant: Manage Closely / Keep Satisfied / Keep Informed / Monitor?\n- What is their primary interest in the project?\n- What is their primary concern or risk?\n\nFormat: [Stakeholder] → [Quadrant] — Interest: [X] — Concern: [Y]",
+        "hint": "Power = ability to affect the project outcome (fund it, kill it, delay it, approve it). Interest = how much they care about the outcome. These are independent — an IT security officer has high power but may have low interest until a security concern surfaces."
+      },
+      {
+        "label": "Step 3: The Project Killer",
+        "question": "In your opinion, which single stakeholder is most likely to cause the project to fail if they are not properly managed? Make your case:\n1. Who is it and why did you choose them?\n2. What specific scenario could they cause?\n3. What would early warning signs look like?\n4. How would you proactively prevent this?",
+        "hint": "Think about stakeholders with power who might not be in the obvious 'manage closely' quadrant — a compliance officer who gets brought in too late, a faculty group who feels excluded, an IT security team whose requirements weren't considered..."
+      },
+      {
+        "label": "Step 4: First Interview",
+        "question": "You have one hour with your first stakeholder interview. Who do you choose and why? Then write 8-10 specific questions you would ask them.\n\nYour questions should: surface their real concerns (not just stated ones), reveal system requirements, uncover dependencies on other teams, and identify other stakeholders you should talk to.",
+        "hint": "Your first interview choice sets the direction of your entire discovery phase. Consider: Who has the broadest view of requirements? Who can introduce you to other key stakeholders? Who is most at risk of being a blocker if not engaged early?"
+      },
+      {
+        "label": "Step 5: Communication Plan",
+        "question": "Write a brief communication plan for your top 3 'Manage Closely' stakeholders. For each, define:\n- What information they need (content)\n- How often / at what trigger (frequency)\n- What channel/format (email, meeting, report, Slack?)\n- Who on the project team owns this communication relationship\n\nJustify why you chose these communication choices for each stakeholder.",
+        "hint": "Good communication plans are tailored — a VP gets a 1-page executive summary bi-weekly; an IT team gets a weekly technical update in their Slack channel; a faculty senate gets a monthly town hall. One-size-fits-all communication is a common BA mistake."
+      }
+    ]
+  },
+  {
+    "id": "ex-data-interview",
+    "module": "data-analysis",
+    "moduleLabel": "Data Analysis",
+    "title": "The Requirements Interview",
+    "xp": 150,
+    "estimatedMinutes": 35,
+    "description": "You're building a data requirements doc for a logistics company's operations dashboard. Work through how to elicit, define, and document data requirements from a business stakeholder.",
+    "objectives": [
+      "Ask open-ended questions that surface unstated requirements",
+      "Define specific, measurable metrics from vague business goals",
+      "Identify data sources and transformation needs",
+      "Produce a draft data requirements document"
+    ],
+    "scenario": "You're a BA at FreightLink, a mid-size logistics company. You're meeting Marcus Webb, VP of Operations, who needs an operations dashboard. He told you: 'I just want to know if we're on track without waiting for three different people to send me spreadsheets every morning.' Your job: figure out what he actually needs.",
+    "prompts": [
+      {
+        "label": "Step 1: Opening Questions",
+        "question": "You're sitting across from Marcus. He's given you one sentence of context. What are the first 5-7 questions you ask to understand his real needs?\n\nFocus on open-ended questions that reveal: what 'on track' means to him, what decisions he's trying to make, what his current frustrations are, and what success looks like.",
+        "hint": "Start broad, not technical. 'What would you be able to do differently if you had this dashboard?' is more useful than 'What metrics do you want?' Avoid leading questions — don't suggest answers."
+      },
+      {
+        "label": "Step 2: Define the Metrics",
+        "question": "Marcus says: 'I care most about whether deliveries are on time and whether we're making money on each load.' That's still vague. Write the specific metric definitions for these two concerns:\n\n1. 'On-time delivery' — define: what counts as on time? measured from what? calculated how?\n2. 'Making money on each load' — define: which costs are included? revenue definition? per-load or aggregated?\n\nThen list 3 more metrics you'd recommend including and define each.",
+        "hint": "Every metric needs: a name, a definition, a formula or calculation method, a data source, an owner, and the business question it answers. Vague metrics create dashboards nobody trusts."
+      },
+      {
+        "label": "Step 3: Identify Data Sources",
+        "question": "For the metrics you defined in Step 2, identify where each piece of data would come from. For a logistics company, common systems include: TMS (Transport Management System), GPS/telematics, accounting/ERP, customer portal.\n\nFor each data source:\n- What data does it contain that you need?\n- Who owns it / has access to it?\n- What format is the data in?\n- What potential data quality issues might exist?",
+        "hint": "This is where your CS background helps a lot. Think: what tables/fields would hold this data? What would make a JOIN between systems difficult? What latency issues exist (real-time GPS vs. end-of-day batch uploads)?"
+      },
+      {
+        "label": "Step 4: Uncover Hidden Requirements",
+        "question": "Based on what you've learned, you suspect Marcus has some requirements he hasn't explicitly stated. Using your analysis so far, identify at least 3 'hidden' requirements — needs implied by his stated goals that he hasn't articulated directly.\n\nFor each: state what you think the hidden requirement is, explain why you believe it exists, and write the discovery question you'd ask Marcus to confirm it.",
+        "hint": "Hidden requirements often come from: how the data will be shared (does anyone else see this dashboard?), how often it needs to be updated (real-time vs. daily?), mobile vs. desktop access, historical vs. current view, drill-down vs. summary-only."
+      },
+      {
+        "label": "Step 5: Draft the Requirements Doc",
+        "question": "Write a draft Data Requirements Document (2-3 paragraphs + a table) covering:\n\n**Paragraph 1:** The business problem and success criteria\n**Paragraph 2:** Data sources and access assumptions\n**Table:** At minimum 5 metrics with columns: Metric Name | Definition | Formula | Source | Refresh Rate | Owner\n\nThis is what you'd send to Marcus for review before handing off to the engineering team.",
+        "hint": "The requirements doc is your deliverable — it needs to be precise enough for a developer to build from, but readable enough for Marcus to validate. If Marcus can't confirm it's what he wanted, the engineer will build the wrong thing."
+      }
+    ]
+  }
+]

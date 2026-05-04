@@ -1,0 +1,21 @@
+{
+  "name": "ba-learning-platform",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently \"PORT=3001 nodemon server.js\" \"cd client && npm run dev\"",
+    "build": "cd client && npm run build",
+    "install:all": "npm install && cd client && npm install"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
