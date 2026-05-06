@@ -1,11 +1,45 @@
 [
   {
+    "id": "ex-process-pizza",
+    "module": "process-modeling",
+    "moduleLabel": "Process Modeling",
+    "title": "First Map: Ordering a Pizza",
+    "xp": 75,
+    "estimatedMinutes": 15,
+    "difficulty": "Beginner",
+    "description": "Your first process map. Document something you've done a hundred times — ordering a pizza — and feel the BA mindset click.",
+    "objectives": [
+      "Identify clear sequential steps in a familiar process",
+      "Spot one decision point (yes/no question that changes the flow)",
+      "Notice waiting time vs. doing time"
+    ],
+    "scenario": "You order a pepperoni pizza from a local pizza shop's website. From the moment you decide you're hungry to the moment you take the first bite — map it.",
+    "prompts": [
+      {
+        "label": "Step 1: List the Steps",
+        "question": "Write down 5–8 steps from 'I'm hungry' to 'first bite.' Don't filter — include the boring steps too (waiting, paying, opening the box).\n\nThings you don't want to skip: thinking about toppings, adding to cart, entering payment info, getting a confirmation email, the kitchen prep wait, delivery, doorbell, opening the box.\n\nAim for a verb-first list: 'Browse menu,' 'Select toppings,' 'Add to cart,' 'Enter payment,' etc.",
+        "hint": "Resist the urge to make it 'clean.' Real processes have waits, retries, and small confirmations. Capture them all — even the awkward ones like 'wait for confirmation email that I'm not sure if it actually arrived yet.'"
+      },
+      {
+        "label": "Step 2: Find the Decision Point",
+        "question": "Identify ONE place in your steps where the process could go differently based on a yes/no answer.\n\nExamples: 'Is the credit card valid?', 'Did the delivery arrive within 30 min?', 'Was the pizza correct?'\n\nDescribe:\n- What's the question being asked?\n- What happens if YES?\n- What happens if NO?",
+        "hint": "Decision points are where the path forks. They show up as questions the system or person asks. Most processes have several — pick the one with the most interesting branching behavior."
+      },
+      {
+        "label": "Step 3: Find the Slowest Step",
+        "question": "Look at your list. Which step takes the LONGEST in real time? Why?\n\nThen ask: is that time spent doing useful work, or waiting? If waiting — what is it waiting for?\n\nThis is your first taste of value-stream thinking — the BA superpower of seeing waste even in 'normal' processes.",
+        "hint": "In ordering a pizza, you're typically waiting for the kitchen (10–20 min) or for delivery (10–30 min). Both are 'waiting' from your perspective, but they look different from the shop's perspective. Notice the difference between idle waiting and active processing."
+      }
+    ]
+  },
+  {
     "id": "ex-process-map",
     "module": "process-modeling",
     "moduleLabel": "Process Modeling",
     "title": "Map the Coffee Shop",
     "xp": 125,
     "estimatedMinutes": 30,
+    "difficulty": "Standard",
     "description": "Map the complete customer journey at a busy coffee shop — from entry to exit. Practice identifying steps, decision points, swim lanes, and process improvements.",
     "objectives": [
       "Identify process steps from a business scenario",
@@ -43,12 +77,263 @@
     ]
   },
   {
+    "id": "ex-process-er",
+    "module": "process-modeling",
+    "moduleLabel": "Process Modeling",
+    "title": "Deep Dive: Hospital ER Triage",
+    "xp": 250,
+    "estimatedMinutes": 90,
+    "difficulty": "Long Intermediate",
+    "description": "A high-stakes, multi-actor process with parallel flows, exceptions, escalations, and life-critical edge cases. Push your modeling discipline to its limit.",
+    "objectives": [
+      "Map a complex multi-actor process with overlapping responsibilities",
+      "Distinguish happy paths from exception flows",
+      "Model parallel flows and time-critical escalations",
+      "Quantify pain points and design a defensible To-Be",
+      "Plan stakeholder interviews to validate your model"
+    ],
+    "scenario": "Regional General Hospital's Emergency Department sees ~180 walk-in patients per day. Average door-to-doctor time is 47 minutes (target: 20). Patient satisfaction has dropped to 62% (was 81% two years ago). Two near-miss incidents have been reported in the last quarter — patients with serious conditions waited too long because triage missed the severity.\n\nYou've been brought in as a BA contractor by the hospital's COO. Your assignment: map the current ER process across every role, identify what's broken, and propose a To-Be that addresses both wait times and triage accuracy. You have access to: ER nurses (front desk + treatment), ED physicians, the triage RN, registration clerks, patient transport, lab/radiology techs, and the IT team that manages the EHR (Electronic Health Record) system.",
+    "prompts": [
+      {
+        "label": "Step 1: Identify Every Actor",
+        "question": "List every role/actor involved in the ER process from patient arrival to discharge. Include people, systems, and external entities (e.g., ambulance services, pharmacies, admitting hospitals for transfers).\n\nFor each actor, write:\n- Their primary role in the process\n- What they hand off (information, the patient, decisions) and to whom\n- One thing that, if it goes wrong with this actor, blocks the entire process\n\nDon't forget the less-obvious actors: housekeeping (room turnover affects throughput), security (psychiatric holds, violent patients), social workers (discharge to homeless shelter), interpreters, billing.",
+        "hint": "Real ERs have 15+ distinct roles. Beginners list 4–5. The discipline here is exhaustive identification — missing one role means missing handoffs in your map."
+      },
+      {
+        "label": "Step 2: Map the Happy Path",
+        "question": "Map the complete process for a 'standard' walk-in patient with a non-life-threatening issue (e.g., laceration that needs stitches). Include every step from front-door entry to discharge with a wound-care instruction sheet.\n\nWrite it as a numbered list of steps (15–25 steps). For each step, indicate:\n- Who does it (which actor)\n- What it produces (information captured, action taken)\n- What it depends on (must be done before)\n\nThis is your skeleton. Everything else builds on it.",
+        "hint": "A typical ER happy path: arrival → check-in → triage RN assessment → bed assignment → registration → physician evaluation → orders (lab/imaging/treatment) → results → treatment → reassessment → discharge instructions → release. Each step has multiple sub-steps."
+      },
+      {
+        "label": "Step 3: Map the Critical-Care Path",
+        "question": "Now model the process for a patient who arrives via ambulance with a suspected heart attack (STEMI alert). This path has different actors, parallel work, and time-critical decisions.\n\nWrite the steps. Note where this path:\n1. **Skips** steps from the happy path (e.g., normal registration is bypassed)\n2. **Adds** steps not in the happy path (cath lab activation, cardiology consult)\n3. **Runs in parallel** (multiple things happening simultaneously)\n4. **Has time targets** (door-to-balloon < 90 min)\n\nBe specific about the parallel flows — modeling them is what separates juniors from seniors.",
+        "hint": "STEMI alerts trigger pre-arrival activation. The patient is taken straight to a resuscitation bay. Registration happens later, with a family member or after stabilization. Lab draws, ECG, cath lab prep, and IV access happen in parallel — not sequentially. This is where parallel gateways matter in BPMN."
+      },
+      {
+        "label": "Step 4: Identify Exception and Escalation Flows",
+        "question": "List 5+ exception flows that the process must handle. For each:\n- What triggers it?\n- What happens differently from the happy path?\n- Who escalates / takes over?\n- What's the time pressure (if any)?\n\nExamples to consider:\n- Patient deteriorates while waiting (triage was wrong)\n- ER is at capacity (boarding, hallway beds, diversion)\n- Behavioral health crisis (psychiatric hold)\n- Pediatric patient (different protocols)\n- Trauma transfer to higher-level center\n- Patient leaves without being seen (LWBS)\n- Lab results show a critical value mid-treatment\n- Insurance verification fails / uninsured walk-in\n\nThese are the paths beginner BAs miss. Senior BAs surface them upfront.",
+        "hint": "ER processes have more exception flows than happy paths. The COO cares less about the happy path (it works) than about the exception paths (where harm happens). Your To-Be should address these explicitly."
+      },
+      {
+        "label": "Step 5: Quantify the Pain Points",
+        "question": "Based on the data given (47 min door-to-doctor, 62% satisfaction, 2 near-misses) and your maps from Steps 2–4, identify 5+ specific pain points. For EACH:\n\n- **Where** in the process does it occur? (Reference a specific step)\n- **What** is the symptom? (Long wait, error, miscommunication)\n- **What's the root cause?** (Apply 5 Whys briefly)\n- **What's the cost?** Quantify: hours wasted, errors per month, patients lost, revenue impact\n- **Who experiences it?** Patient, nurse, physician, family\n\nVague pain points like 'communication is bad' don't count. Be surgical: 'Triage RN to physician handoff has no structured format, leading to ~12 critical info gaps per day per the 2025 internal audit.'",
+        "hint": "Quantification converts opinions into business cases. Estimate where you don't know — you can refine later with data. 'Approximately 30 min wasted per shift per nurse on duplicate documentation in EHR' is more credible than 'too much paperwork.'"
+      },
+      {
+        "label": "Step 6: Identify Bottlenecks and Handoff Failures",
+        "question": "Bottlenecks (where work piles up):\n- Identify the top 3 bottlenecks in the current process\n- For each, describe what's queuing up there and why\n- Estimate the queue size at peak (number of patients, charts, orders, etc.)\n\nHandoff failures (where information drops):\n- Identify 3 specific handoffs where information gets lost or distorted\n- For each, explain the consequence and how it shows up downstream\n\nBottleneck examples: triage RN (single person, 180 patients/day, 5 min average = 900 min of work in an 8-hour shift = needs 2 nurses).\n\nHandoff failure examples: the post-test results delivery — labs come back to the EHR, but the ED physician doesn't get a notification, so they only see them on next chart review. Median delay: 22 minutes.",
+        "hint": "Bottlenecks are operational; handoff failures are informational. Both cost time. The To-Be should address the most impactful in each category."
+      },
+      {
+        "label": "Step 7: Design the To-Be",
+        "question": "Based on Steps 5 and 6, design a To-Be process. Specify at least 5 concrete changes. For each change:\n\n1. **What's the change?** Be specific — 'add a second triage RN at peak hours (4pm–11pm)' not 'more triage capacity'\n2. **Which pain point(s) does it address?** Reference Step 5\n3. **Who does what differently?** New roles, modified roles, removed roles\n4. **Estimated impact:** Reduced wait time by X min, reduced errors by Y%, etc.\n5. **Estimated cost:** Headcount, technology, capital, training, etc.\n6. **Risks or tradeoffs:** What could go wrong with this change?\n\nDon't propose 'install AI-powered triage software' unless you can defend it. Cheap operational changes are often more impactful than tech investments.",
+        "hint": "The most effective ER improvements are typically: protocol changes (standardized handoff templates), staffing adjustments (matching shift coverage to demand patterns), and small EHR workflow tweaks (auto-routing critical labs to physicians' phones). Tech-heavy ideas sound impressive in slides; ops-heavy ideas actually get implemented."
+      },
+      {
+        "label": "Step 8: Plan Validation Interviews",
+        "question": "Your map is your hypothesis until validated by the people who do the work. List 5 interviews you'd schedule, in priority order. For each:\n\n- **Who** (which role)?\n- **Why this person?** (What unique view do they have?)\n- **3 specific questions** you'd ask them — questions designed to confirm or break your model, not just gather information\n- **What if they disagree** with what you've mapped? (How will you reconcile?)\n\nGood BA questions are open-ended and surface reality. Bad questions are leading.\n\nGood: 'Walk me through what happens when the EHR is slow during a STEMI alert.'\nBad: 'Don't you think we need a new EHR?'",
+        "hint": "Always interview people who DO the work, not just managers who oversee it. The triage RN sees more than the ED director. The transport tech notices things the physicians miss. Front-line workers reveal the workarounds — workarounds tell you where the real process diverges from the official one."
+      },
+      {
+        "label": "Step 9: Stakeholder Communication Plan",
+        "question": "Sketch a 30-day communication plan for rolling out your findings. Cover:\n\n- **The COO** (your sponsor) — what cadence, what content, what format?\n- **ED physicians and nurses** (front-line affected) — how do you build buy-in? They've been promised improvements before that didn't materialize.\n- **The IT team** — they own the EHR and may push back on workflow changes\n- **The hospital board / executive leadership** — what summary do they get?\n- **Patients** — direct or indirect communication?\n\nFor each audience: frequency, format, key message, who delivers it.\n\nBonus: identify 2 stakeholders likely to resist the To-Be and your plan to engage them BEFORE they become blockers.",
+        "hint": "ER staff have heard 'we're going to fix things' before. Your credibility hinges on early, specific wins — not promises of a future state. Plan a quick win in week 1–2 (e.g., a 1-page handoff template) that proves you're listening, before tackling bigger changes."
+      },
+      {
+        "label": "Step 10: Self-Critique",
+        "question": "Read everything you wrote in Steps 1–9 again. Then answer:\n\n1. **What's the weakest link** in your analysis? (The assumption most likely to break under scrutiny)\n2. **What did you NOT model** that you should have? (Edge cases you skipped, actors you forgot)\n3. **Where could a senior BA tear apart your To-Be?** (Cost estimates, timeline, dependencies)\n4. **What data would you need** to confirm your hypotheses, and how would you get it?\n5. **If forced to pick ONE change to implement first**, which would you pick and why?\n\nThis self-critique is the hardest skill in BA work. Most professionals never do it. Senior BAs do it routinely — it's why their recommendations land.",
+        "hint": "Self-critique is uncomfortable. Embrace it. Every weak link you identify here is one you fix BEFORE the steering committee identifies it. The goal isn't perfection — it's preempting the obvious objections."
+      }
+    ]
+  },
+  {
+    "id": "ex-data-coffee",
+    "module": "data-analysis",
+    "moduleLabel": "Data Analysis",
+    "title": "First Numbers: Coffee Shop Sales",
+    "xp": 75,
+    "estimatedMinutes": 15,
+    "difficulty": "Beginner",
+    "description": "A small dataset, a few simple questions, and your first taste of converting raw numbers into business questions.",
+    "objectives": [
+      "Read a small dataset and notice patterns",
+      "Form a hypothesis from data",
+      "Identify the right next question to ask"
+    ],
+    "scenario": "A coffee shop owner shares last week's daily revenue with you:\n\n| Day | Revenue |\n|-----|--------|\n| Mon | $1,420 |\n| Tue | $1,510 |\n| Wed | $1,485 |\n| Thu | $1,620 |\n| Fri | $2,180 |\n| Sat | $2,940 |\n| Sun | $1,890 |\n\nThey ask: 'Is anything weird here?' Walk them through what you see.",
+    "prompts": [
+      {
+        "label": "Step 1: Describe the Pattern",
+        "question": "In plain English, describe what you see in the data. Focus on:\n- The overall trend (rising, falling, mixed?)\n- Which day(s) stand out, and how?\n- What's the average daily revenue? What's the range (lowest to highest)?\n\nNo math beyond simple addition and average.",
+        "hint": "Spotting patterns is the foundation of all analysis. Before any fancy statistics, you describe what's there. Saturday clearly stands out — note it specifically."
+      },
+      {
+        "label": "Step 2: Form a Hypothesis",
+        "question": "Why do you think the pattern looks the way it does?\n\nWrite 2–3 hypotheses for why Saturday is so much higher than weekdays. Be specific:\n- 'Weekend customers stay longer and order more items'\n- 'Saturday morning has a recurring crowd from the farmers' market across the street'\n- 'A different staff member is on Saturday — maybe they upsell better'\n\nNotice: hypotheses are testable claims, not just opinions. Each one suggests a different way to investigate further.",
+        "hint": "The best BA hypotheses lead to specific data you'd want to look at next. 'Saturday is just busier' is too vague. 'Saturday has 40% more customers per hour' is testable."
+      },
+      {
+        "label": "Step 3: What's Your Next Question?",
+        "question": "If the owner says 'I have 2 minutes — what should we look at next?' — what data would you ask for?\n\nWrite 1–2 follow-up questions you'd ask. Each should:\n1. Be specific enough that the owner could go pull the data\n2. Help validate or kill one of your hypotheses from Step 2\n3. Be answerable in a few minutes, not require a 6-week study\n\nThis is the BA's superpower: choosing the most valuable next question, not the most ambitious analysis.",
+        "hint": "Good next questions: 'Can I see hourly revenue for Saturday vs Wednesday?', 'What did transaction count look like, not just dollars?', 'Were there any promotions or events that day?' Bad: 'Can we build a forecasting model?' (too big for 2 minutes)."
+      }
+    ]
+  },
+  {
+    "id": "ex-data-interview",
+    "module": "data-analysis",
+    "moduleLabel": "Data Analysis",
+    "title": "The Requirements Interview",
+    "xp": 150,
+    "estimatedMinutes": 35,
+    "difficulty": "Standard",
+    "description": "You're building a data requirements doc for a logistics company's operations dashboard. Work through how to elicit, define, and document data requirements from a business stakeholder.",
+    "objectives": [
+      "Ask open-ended questions that surface unstated requirements",
+      "Define specific, measurable metrics from vague business goals",
+      "Identify data sources and transformation needs",
+      "Produce a draft data requirements document"
+    ],
+    "scenario": "You're a BA at FreightLink, a mid-size logistics company. You're meeting Marcus Webb, VP of Operations, who needs an operations dashboard. He told you: 'I just want to know if we're on track without waiting for three different people to send me spreadsheets every morning.' Your job: figure out what he actually needs.",
+    "prompts": [
+      {
+        "label": "Step 1: Opening Questions",
+        "question": "You're sitting across from Marcus. He's given you one sentence of context. What are the first 5-7 questions you ask to understand his real needs?\n\nFocus on open-ended questions that reveal: what 'on track' means to him, what decisions he's trying to make, what his current frustrations are, and what success looks like.",
+        "hint": "Start broad, not technical. 'What would you be able to do differently if you had this dashboard?' is more useful than 'What metrics do you want?' Avoid leading questions — don't suggest answers."
+      },
+      {
+        "label": "Step 2: Define the Metrics",
+        "question": "Marcus says: 'I care most about whether deliveries are on time and whether we're making money on each load.' That's still vague. Write the specific metric definitions for these two concerns:\n\n1. 'On-time delivery' — define: what counts as on time? measured from what? calculated how?\n2. 'Making money on each load' — define: which costs are included? revenue definition? per-load or aggregated?\n\nThen list 3 more metrics you'd recommend including and define each.",
+        "hint": "Every metric needs: a name, a definition, a formula or calculation method, a data source, an owner, and the business question it answers. Vague metrics create dashboards nobody trusts."
+      },
+      {
+        "label": "Step 3: Identify Data Sources",
+        "question": "For the metrics you defined in Step 2, identify where each piece of data would come from. For a logistics company, common systems include: TMS (Transport Management System), GPS/telematics, accounting/ERP, customer portal.\n\nFor each data source:\n- What data does it contain that you need?\n- Who owns it / has access to it?\n- What format is the data in?\n- What potential data quality issues might exist?",
+        "hint": "This is where your CS background helps a lot. Think: what tables/fields would hold this data? What would make a JOIN between systems difficult? What latency issues exist (real-time GPS vs. end-of-day batch uploads)?"
+      },
+      {
+        "label": "Step 4: Uncover Hidden Requirements",
+        "question": "Based on what you've learned, you suspect Marcus has some requirements he hasn't explicitly stated. Using your analysis so far, identify at least 3 'hidden' requirements — needs implied by his stated goals that he hasn't articulated directly.\n\nFor each: state what you think the hidden requirement is, explain why you believe it exists, and write the discovery question you'd ask Marcus to confirm it.",
+        "hint": "Hidden requirements often come from: how the data will be shared (does anyone else see this dashboard?), how often it needs to be updated (real-time vs. daily?), mobile vs. desktop access, historical vs. current view, drill-down vs. summary-only."
+      },
+      {
+        "label": "Step 5: Draft the Requirements Doc",
+        "question": "Write a draft Data Requirements Document (2-3 paragraphs + a table) covering:\n\n**Paragraph 1:** The business problem and success criteria\n**Paragraph 2:** Data sources and access assumptions\n**Table:** At minimum 5 metrics with columns: Metric Name | Definition | Formula | Source | Refresh Rate | Owner\n\nThis is what you'd send to Marcus for review before handing off to the engineering team.",
+        "hint": "The requirements doc is your deliverable — it needs to be precise enough for a developer to build from, but readable enough for Marcus to validate. If Marcus can't confirm it's what he wanted, the engineer will build the wrong thing."
+      }
+    ]
+  },
+  {
+    "id": "ex-data-mystery",
+    "module": "data-analysis",
+    "moduleLabel": "Data Analysis",
+    "title": "Deep Dive: The Multi-Source Customer Mystery",
+    "xp": 250,
+    "estimatedMinutes": 90,
+    "difficulty": "Long Intermediate",
+    "description": "Three systems. Three definitions of 'active customer.' Conflicting numbers in every executive deck. Reconcile the chaos and design a unified data approach.",
+    "objectives": [
+      "Reconcile conflicting data definitions across multiple systems",
+      "Identify and document data quality issues",
+      "Define authoritative metrics with clear lineage",
+      "Plan an analytical approach for a complex business question",
+      "Anticipate stakeholder objections before presenting"
+    ],
+    "scenario": "You're a BA at GreenTech, a mid-size SaaS company (~$60M ARR, 8,000 customers). The CFO is angry. Last week's board meeting showed three different numbers for 'active customers':\n\n- **Sales team**: 'We have 8,247 active customers' (from Salesforce)\n- **Product team**: 'We have 6,143 monthly active customers' (from Mixpanel)\n- **Finance team**: 'We have 7,891 paying customers' (from Stripe)\n\nThe CEO asked: 'Why do we have three numbers? Which one is real?' Nobody had a good answer. The CFO has hired you to: (1) figure out what's actually happening, (2) define the canonical metric, and (3) write a one-pager the board will trust.\n\nYou have access to Salesforce data, Mixpanel events, Stripe billing data, and an internal product database (PostgreSQL). You have one week.",
+    "prompts": [
+      {
+        "label": "Step 1: Decode the Three Definitions",
+        "question": "Reverse-engineer what each team likely means by 'active customer.' For each (Sales, Product, Finance):\n\n1. What is their probable definition? (e.g., 'an account record marked as 'active' status in Salesforce')\n2. What's the underlying data source and table/event?\n3. What edge cases would each definition mishandle? (Trial users, churned customers in grace period, multi-account users, free-tier users, paused subscriptions)\n4. Why does each team use this definition? (What business question are they answering?)\n\nNo team is 'wrong' — they're all answering different questions. Surface that clearly.",
+        "hint": "Each team's definition reflects their world. Sales cares about open opportunities and accounts they manage. Product cares about people actually using the software. Finance cares about money flowing in. The 'right' answer depends on which question you're asking."
+      },
+      {
+        "label": "Step 2: Map the Overlap",
+        "question": "Build a Venn diagram (in text or sketch) showing how the three populations overlap.\n\nQuestions to address:\n- How many customers are in ALL THREE buckets (likely the truly active core)?\n- How many are in only one bucket (likely an edge case or error)?\n- How many are in two but not the third (revealing an interesting story)?\n\nFor each overlap pattern, give an example: a real-sounding customer scenario that would fall into that bucket. E.g., 'Customer in Salesforce + Stripe but NOT in Mixpanel: paid annually, never logged in — a 'shelfware' customer at risk of cancelling at renewal.'\n\nThis exercise is more revealing than the raw numbers. Each region of the diagram tells a story about the business.",
+        "hint": "The overlaps reveal customer behaviors that any single system misses. The 'paying but not using' segment is your churn risk. The 'using but not paying' segment is your free riders or trial users. The intersection is your healthy core. This insight isn't visible from any single system."
+      },
+      {
+        "label": "Step 3: Identify Data Quality Issues",
+        "question": "List 8+ data quality issues you'd expect to find in this scenario. For each:\n\n- **Where** does it occur? (Which system, which field)\n- **What's the symptom?** (Duplicate records, NULLs, stale data, format inconsistency)\n- **What's the impact?** (How does it distort the count?)\n- **How would you detect it?** (SQL query, validation rule, manual sampling)\n\nExamples to consider:\n- Same customer with multiple Salesforce records (M&A history, sales rep migrations)\n- Stripe customers without Salesforce records (self-serve signups bypassed sales)\n- Mixpanel events from internal users (employees, QA, support agents) inflating MAU\n- Customers in 'pending cancellation' status — counted as active or not?\n- Test accounts and demo accounts not flagged\n- Customers with multiple subscriptions counted N times\n- Time zone inconsistencies skewing 'monthly active' calculations\n- Email-based deduplication failing on case sensitivity, plus-addressing\n\nReal data is messy. The sooner you surface this, the more credible your analysis.",
+        "hint": "Data quality issues are why every dashboard initially shows surprising numbers. Senior BAs spend 30–50% of their analysis time on data quality before drawing any conclusions. Skip this step at your peril."
+      },
+      {
+        "label": "Step 4: Define the Canonical Metric",
+        "question": "Propose a single canonical definition of 'active customer' that the company should use going forward. Your answer should include:\n\n1. **The definition** in one paragraph, precise enough that an engineer could write the SQL\n2. **The reasoning** — why this definition over the alternatives?\n3. **The exclusions** — what's deliberately NOT counted? (Trial users? Internal accounts? Pending cancellations?)\n4. **The data source(s)** — primary and any joins\n5. **The refresh cadence** — daily? Real-time? Why?\n6. **The owner** — which team is accountable for the definition staying accurate?\n7. **The 'sub-definitions'** — what alternative definitions remain valid for specific use cases? (e.g., 'paying customers' for Finance, 'product-active customers' for Product)\n\nGood definitions are precise, defensible, and signed off by all three teams.",
+        "hint": "The right canonical metric is rarely identical to any of the existing three. It's usually a joined view that uses the strengths of each system: 'Customers with an active paid subscription in Stripe (Finance's truth) AND at least one product login in the last 30 days (Product's truth).' That definition cuts your number by ~25% but it's the one that maps to revenue and retention."
+      },
+      {
+        "label": "Step 5: Build the Data Lineage",
+        "question": "Draw (in text) the data lineage for your canonical metric. Trace it from:\n\n**Source systems** → **Transformations** → **Joined view / data mart** → **Dashboard / report**\n\nFor each stage, specify:\n- Where the data lives (table, view, file)\n- What transformations happen (filtering, joining, aggregating)\n- Who owns each layer (who maintains the SQL, who does QA)\n- How errors at each layer would manifest\n\nA stakeholder should be able to read your lineage and understand exactly how a number on the dashboard was calculated. If they can't, your analysis won't survive scrutiny.",
+        "hint": "Modern data teams use tools like dbt to make lineage explicit and versioned. If you have access to dbt or a similar tool, propose using it. If not, your lineage diagram lives in Confluence or a spec doc — but it MUST exist."
+      },
+      {
+        "label": "Step 6: Plan the Analytical Approach",
+        "question": "Beyond defining the canonical 'active customer,' the CFO will want deeper insights. Plan your analysis approach to answer:\n\n1. **What's the trend?** Are active customers (per your new definition) growing, flat, or declining?\n2. **Where's the divergence between the old metrics?** What's causing each team to report a different number?\n3. **What's the cost of the divergence?** Has the company made decisions based on wrong numbers?\n4. **Are there segments behaving differently?** (Enterprise vs SMB, region, product line)\n\nFor each question, specify:\n- Which data sources you'd query\n- What chart type would best convey the answer\n- One sentence describing the insight you expect to find (your hypothesis)\n\nGood analytical plans are hypothesis-driven. You're not 'exploring data' aimlessly — you have specific questions you're answering.",
+        "hint": "Hypothesize before you query. If your hypothesis is wrong, that's a great finding. If you don't have a hypothesis, you'll find pretty patterns that don't drive decisions."
+      },
+      {
+        "label": "Step 7: Write the One-Pager",
+        "question": "Write the actual one-pager you'd send the board. Format:\n\n**Title:** A specific claim, not 'Customer Analysis'\n**Headline number:** The single most important takeaway, prominent\n**Situation:** 2–3 sentences of context everyone agrees on\n**Complication:** 2–3 sentences on what your analysis reveals\n**Resolution:** Specific recommendation with action items and dates\n**Methodology note:** 1–2 sentences with caveats so it's defensible\n\nMax 350 words total. Use tables, bold, white space. Imagine a board member reading this in 90 seconds before walking into the meeting. What do they need to know to ask the right questions?",
+        "hint": "One-pagers are harder to write than 20-page reports. The discipline of cutting to essentials is the BA's most underrated skill. Bezos famously banned slides at Amazon in favor of 6-page memos. The principle: forced concision exposes weak thinking."
+      },
+      {
+        "label": "Step 8: Anticipate the Pushback",
+        "question": "Predict 5+ questions or objections you'll get from the board, and your specific answer to each.\n\nLikely objections:\n- 'Why is the number suddenly lower than what we've been reporting?'\n- 'Are you saying [team X] has been wrong all this time?'\n- 'How do we explain this to investors who saw the old numbers?'\n- 'Can you guarantee this new definition won't change again?'\n- 'What's the impact on [metric Y] that depends on this?'\n- 'Why didn't we catch this earlier?'\n\nFor each: write a 2–3 sentence answer that's honest, defensible, and forward-looking (not blame-shifting). Senior BAs are calm under questioning because they've already played out the conversation in their heads.\n\nBonus: identify the ONE question you can't answer yet, and write the plan for how you'd find out.",
+        "hint": "The most painful question is usually about historical reporting: 'Have we been telling investors the wrong number?' Don't dodge it. The honest answer: 'We've been reporting accurate numbers within each team's framework. What we're proposing is a more rigorous framework going forward, with full transparency about the change.' That's the senior BA answer."
+      },
+      {
+        "label": "Step 9: Plan the Operational Rollout",
+        "question": "Defining the metric is half the battle. Getting everyone to USE it is the other half. Plan the rollout:\n\n1. **Sequence of changes:** What changes first, second, third? Why this order?\n2. **Who needs to update what?** Salesforce dashboards? Mixpanel definitions? Finance reports? Investor decks?\n3. **Communication plan:** Who hears what, in what order, in what format?\n4. **Training:** Who needs to be trained on the new definition? How?\n5. **Governance:** How do you prevent the three-numbers problem from happening again with the NEXT metric?\n6. **Timeline:** Realistic dates for each stage\n\nThe rollout matters more than the definition. A perfect definition that nobody uses is worthless.",
+        "hint": "Operational rollouts fail when they're presented as 'here's the new way' without acknowledging the old way's history. Each team has reasons for their current definition. Acknowledge those reasons before changing them. People accept change when they feel heard, not when they feel corrected."
+      },
+      {
+        "label": "Step 10: Self-Critique and Open Questions",
+        "question": "Step back. Read everything you wrote. Then answer:\n\n1. **What's the weakest part of your analysis?** (Where would a senior data scientist find a flaw?)\n2. **What did you assume that might not be true?** (List 3 assumptions explicitly)\n3. **What data couldn't you check?** (And what's the implication if it's different from what you assumed?)\n4. **If you had 2 more weeks**, what would you investigate further?\n5. **What's the ONE thing** you'd refuse to compromise on, even under pressure from the CFO?\n\nFinish with: a list of 5 follow-up questions you'd ask in your next CFO meeting that go beyond 'active customers' — questions that would unlock further value from this work.\n\nThis is the senior BA finishing move: knowing what your analysis doesn't yet answer, and turning that into the next engagement.",
+        "hint": "Junior BAs end analyses with conclusions. Senior BAs end with new questions. The signal of mastery isn't certainty — it's calibrated uncertainty. Knowing exactly what you don't know is more valuable than pretending you do."
+      }
+    ]
+  },
+  {
+    "id": "ex-stakeholder-group",
+    "module": "stakeholder-management",
+    "moduleLabel": "Stakeholder Management",
+    "title": "First Stakeholders: Group Project Roles",
+    "xp": 75,
+    "estimatedMinutes": 15,
+    "difficulty": "Beginner",
+    "description": "Apply stakeholder thinking to a situation you know intimately — a 4-person school group project. Light scenario, real BA muscles.",
+    "objectives": [
+      "Identify formal vs. informal influence in a small group",
+      "Recognize different stakeholder types in a familiar setting",
+      "Practice early communication strategies"
+    ],
+    "scenario": "You're assigned to a 4-person team for a class project worth 30% of your grade. Your team: Alex (over-prepares, controls everything), Jordan (engaged but quiet), Riley (capable but disengaged, replies late), Sam (you).\n\nThe project has a 4-week timeline. Your professor expects each team to self-organize.",
+    "prompts": [
+      {
+        "label": "Step 1: Identify the Stakeholders",
+        "question": "List every stakeholder for this project — not just the 4 team members. Who else has a stake in your project's success or failure?\n\nThink beyond the obvious. What about:\n- The professor and TA?\n- Future students who'll see your group's work as an example?\n- Group members' parents (if they're paying tuition)?\n- The university (reputation)?\n\nFor each, note: are they primary (directly involved), secondary (indirectly affected), or key (high influence over outcome)?",
+        "hint": "Even a small project has more stakeholders than the obvious. Most BAs at the start of their careers list too few stakeholders. Practice listing too MANY here — you can prune later."
+      },
+      {
+        "label": "Step 2: Power vs. Influence",
+        "question": "Within your team, identify who has FORMAL POWER vs. INFORMAL INFLUENCE. They're not always the same person.\n\n- **Formal power** = officially designated authority (the professor assigned a leader? Or the rubric requires a specific role?)\n- **Informal influence** = whose opinions actually shift the team's decisions, whose disengagement actually slows progress\n\nIn your scenario: Alex over-prepares and controls everything. That's INFLUENCE without formal authority. Riley is disengaged. They have low formal power but their absence still has real impact. Jordan is quiet — does that mean low influence, or just untapped influence?\n\nWrite who has what, and how it affects your group's dynamic.",
+        "hint": "Real teams rarely match their formal org chart. The actual power dynamics are more nuanced. Spotting this is the first BA muscle: distinguishing 'who's listed' from 'who actually decides.'"
+      },
+      {
+        "label": "Step 3: Manage the Difficult Stakeholder",
+        "question": "Riley (disengaged, replies late) is your problem. They're a stakeholder who can sink the project through inaction.\n\nHow do you handle this? Write your specific approach in 3–5 sentences:\n\n- What do you do FIRST? (Direct conversation? Email? Talk to Alex first?)\n- What's your tone — accommodating, firm, escalating?\n- What's your fallback if Riley still doesn't engage?\n- At what point do you escalate to the professor (if ever)?\n\nThe answer here scales up: in real BA work, you'll regularly need to handle the 'Ghost' stakeholder type — agreed to participate, doesn't show up, doesn't respond.",
+        "hint": "The instinct is often to escalate immediately or to just take over Riley's work yourself. Both are wrong. Escalating too fast burns the relationship. Taking over their work creates dependence and unfairness. The middle path: a direct, low-stakes conversation that gives Riley a path back to engagement."
+      }
+    ]
+  },
+  {
     "id": "ex-stakeholder-map",
     "module": "stakeholder-management",
     "moduleLabel": "Stakeholder Management",
     "title": "Stakeholder Detective",
     "xp": 125,
     "estimatedMinutes": 30,
+    "difficulty": "Standard",
     "description": "A university is building a new Student Information System. Identify ALL stakeholders — including the hidden ones — then analyze their power, interest, and engagement strategy.",
     "objectives": [
       "Systematically identify primary, secondary, and hidden stakeholders",
@@ -86,45 +371,72 @@
     ]
   },
   {
-    "id": "ex-data-interview",
-    "module": "data-analysis",
-    "moduleLabel": "Data Analysis",
-    "title": "The Requirements Interview",
-    "xp": 150,
-    "estimatedMinutes": 35,
-    "description": "You're building a data requirements doc for a logistics company's operations dashboard. Work through how to elicit, define, and document data requirements from a business stakeholder.",
+    "id": "ex-stakeholder-merger",
+    "module": "stakeholder-management",
+    "moduleLabel": "Stakeholder Management",
+    "title": "Deep Dive: The Acquired Startup",
+    "xp": 250,
+    "estimatedMinutes": 90,
+    "difficulty": "Long Intermediate",
+    "description": "A 200-person enterprise just acquired a 25-person startup. Two cultures, two tech stacks, hidden politics. Build the comprehensive stakeholder management plan that determines whether this integration succeeds or implodes.",
     "objectives": [
-      "Ask open-ended questions that surface unstated requirements",
-      "Define specific, measurable metrics from vague business goals",
-      "Identify data sources and transformation needs",
-      "Produce a draft data requirements document"
+      "Analyze stakeholder dynamics across organizational boundaries",
+      "Identify cultural and political risks before they surface",
+      "Build a phased communication and engagement plan",
+      "Anticipate and pre-empt resistance to change",
+      "Design escalation paths for likely conflicts"
     ],
-    "scenario": "You're a BA at FreightLink, a mid-size logistics company. You're meeting Marcus Webb, VP of Operations, who needs an operations dashboard. He told you: 'I just want to know if we're on track without waiting for three different people to send me spreadsheets every morning.' Your job: figure out what he actually needs.",
+    "scenario": "Your company, **Meridian Enterprise** (200 people, 18 years old, on-prem software for hospitals), just acquired **PulseFlow** (25 people, 4 years old, modern cloud-native AI for clinical workflows) for $42M. The integration is your project. You report to Meridian's COO.\n\nKey dynamics:\n- PulseFlow's founder (Devi Reyes) stays on as 'VP of Innovation' but reports to Meridian's CTO (who built the on-prem product Devi's tech is replacing)\n- Meridian's engineering team (60 people) is told to 'collaborate' with PulseFlow's 8 engineers — but everyone knows the strategy is to migrate to PulseFlow's stack\n- 3 of PulseFlow's senior engineers quietly received offers from competitors during due diligence\n- Meridian's customers (a hospital network association, 130 health systems) signed long-term contracts based on the on-prem product. Migration to cloud will face their procurement, IT, and compliance teams\n- The CEO has publicly committed to 'no layoffs in the first year' — but everyone knows redundancy will be addressed by year 2\n- Meridian's sales team works on commission against the existing product. PulseFlow's product has different pricing.\n- Meridian's board includes the founders of two original investors who are watching this acquisition's success closely\n\nYour assignment: design the stakeholder management plan for the first 12 months.",
     "prompts": [
       {
-        "label": "Step 1: Opening Questions",
-        "question": "You're sitting across from Marcus. He's given you one sentence of context. What are the first 5-7 questions you ask to understand his real needs?\n\nFocus on open-ended questions that reveal: what 'on track' means to him, what decisions he's trying to make, what his current frustrations are, and what success looks like.",
-        "hint": "Start broad, not technical. 'What would you be able to do differently if you had this dashboard?' is more useful than 'What metrics do you want?' Avoid leading questions — don't suggest answers."
+        "label": "Step 1: Comprehensive Stakeholder Map",
+        "question": "Identify EVERY stakeholder in this acquisition. Be exhaustive. Categorize them in three layers:\n\n**Tier 1 — Directly involved (executives, engineering teams, both companies' senior leaders)**\n**Tier 2 — Indirectly affected (sales teams, customer success, finance, legal, HR, marketing, both customer bases)**\n**Tier 3 — External (Meridian's customers, PulseFlow's customers, board members, original investors, competitors watching, regulators, hospital network associations, recruiters circling)**\n\nFor each stakeholder, write 1 sentence on their primary stake in the outcome.\n\nMinimum 20 stakeholders. Senior BAs can identify 30+.\n\nDon't forget: PulseFlow's customers (only ~12 hospitals so far, but they're early adopters with strong feelings), Meridian's existing customers (130 health systems with on-prem deployments), the regulatory bodies (HIPAA, FDA if class II), and the recruiters who are aggressively poaching PulseFlow engineers.",
+        "hint": "M&A integrations have more stakeholders than greenfield projects. The acquired company brings their entire ecosystem (customers, partners, vendors, advisors). The acquirer's ecosystem also has stakes (their customers expect continuity, their employees worry about redundancy). The combined stakeholder count is typically 2x what you'd expect."
       },
       {
-        "label": "Step 2: Define the Metrics",
-        "question": "Marcus says: 'I care most about whether deliveries are on time and whether we're making money on each load.' That's still vague. Write the specific metric definitions for these two concerns:\n\n1. 'On-time delivery' — define: what counts as on time? measured from what? calculated how?\n2. 'Making money on each load' — define: which costs are included? revenue definition? per-load or aggregated?\n\nThen list 3 more metrics you'd recommend including and define each.",
-        "hint": "Every metric needs: a name, a definition, a formula or calculation method, a data source, an owner, and the business question it answers. Vague metrics create dashboards nobody trusts."
+        "label": "Step 2: Power/Interest Grid for the Top 12",
+        "question": "From your full list, place the 12 most consequential stakeholders on a Power/Interest Grid. For each:\n\n- **Quadrant** (Manage Closely / Keep Satisfied / Keep Informed / Monitor)\n- **Power source** (Formal authority? Budget control? Knowledge? Veto via legal/compliance? Public reputation?)\n- **Interest source** (Career? Equity? Customer relationships? Revenue? Survival?)\n- **Likely position** (Supporter, neutral, skeptic, opponent)\n\nNote: positions can shift. Your job is to map the starting state and predict transitions.\n\nWatch for non-obvious dynamics:\n- Devi (PulseFlow founder) has high INTEREST (her baby is being absorbed) and complicated POWER (formally limited, but she controls knowledge no one else has)\n- Meridian's CTO has high POWER (Devi reports to him) and complicated INTEREST (his product is being replaced — he might quietly resist)\n- The CEO has high POWER but limited interest in day-to-day execution\n\nCapture these tensions. They drive everything.",
+        "hint": "Politically charged projects rarely have clean grid placements. The most dangerous stakeholders are often in 'unexpected' positions — high power they don't openly use, or skeptics dressed as supporters. Senior BAs spend extra time on the 'high power, complicated interest' cells."
       },
       {
-        "label": "Step 3: Identify Data Sources",
-        "question": "For the metrics you defined in Step 2, identify where each piece of data would come from. For a logistics company, common systems include: TMS (Transport Management System), GPS/telematics, accounting/ERP, customer portal.\n\nFor each data source:\n- What data does it contain that you need?\n- Who owns it / has access to it?\n- What format is the data in?\n- What potential data quality issues might exist?",
-        "hint": "This is where your CS background helps a lot. Think: what tables/fields would hold this data? What would make a JOIN between systems difficult? What latency issues exist (real-time GPS vs. end-of-day batch uploads)?"
+        "label": "Step 3: Hidden and Latent Stakeholders",
+        "question": "Identify 5+ stakeholders who AREN'T on official org charts but will significantly affect the integration. For each:\n\n- **Who are they?** (Specific role or group)\n- **Why aren't they obvious?** (External, future, advisory, informal)\n- **What's their stake?**\n- **What if they remain unmanaged?** (Specific failure scenario)\n- **How do you engage them?**\n\nExamples to consider:\n- The PulseFlow customers who have strong opinions about the acquisition (they signed contracts assuming Pulse was independent)\n- Future hires (who will the merged company recruit? What signal does this integration send?)\n- The competitive vendor whose product Meridian's customers use as a backup — their actions might shift\n- The investor relations / PR firm that helped shape the announcement story — they have ongoing influence\n- The regulators who'll review any data migration involving PHI\n- The trade press that covers healthcare IT — they're watching\n- The engineering communities (HackerNews, LinkedIn) where former PulseFlow engineers will tell their integration story publicly\n\nMissed stakeholders cause late-project failures. Surface them now.",
+        "hint": "Hidden stakeholders are revealed by asking 'who else cares about this outcome?' and 'who would be upset if they found out late?' For M&A specifically, customers and former employees are usually the hidden landmines."
       },
       {
-        "label": "Step 4: Uncover Hidden Requirements",
-        "question": "Based on what you've learned, you suspect Marcus has some requirements he hasn't explicitly stated. Using your analysis so far, identify at least 3 'hidden' requirements — needs implied by his stated goals that he hasn't articulated directly.\n\nFor each: state what you think the hidden requirement is, explain why you believe it exists, and write the discovery question you'd ask Marcus to confirm it.",
-        "hint": "Hidden requirements often come from: how the data will be shared (does anyone else see this dashboard?), how often it needs to be updated (real-time vs. daily?), mobile vs. desktop access, historical vs. current view, drill-down vs. summary-only."
+        "label": "Step 4: Cultural Clash Predictions",
+        "question": "Meridian and PulseFlow have fundamentally different cultures. Predict 5 specific cultural friction points that will surface in the first 6 months. For each:\n\n- **Where does it surface?** (Meeting style? Code review? Tooling? Decision-making? Communication norms?)\n- **What's the underlying clash?** (Tempo, formality, ownership, individual vs. team, etc.)\n- **Who's the affected stakeholder group?** (Engineers? PMs? Sales?)\n- **What's the early warning sign?** (Specific behavior or comment to watch for)\n- **How do you address it without taking sides?**\n\nExamples to consider:\n- PulseFlow's eng uses Slack + GitHub + Linear; Meridian uses email + Jira + custom internal wiki. Tooling conflicts are cultural in disguise.\n- PulseFlow ships in 2-week iterations; Meridian releases quarterly with full QA cycles. Tempo conflict.\n- PulseFlow founders called each other 'co-founders' loosely; Meridian uses 'VP/Director' titles strictly. Formality conflict.\n- Meridian's 9-5 office culture vs. PulseFlow's async/distributed default. Norm conflict.\n\nCulture eats strategy for breakfast. Naming the clashes early is the only way to manage them.",
+        "hint": "Most M&A failures are blamed on 'execution' but really come from un-named cultural clashes. The acquirer typically wins these battles by default — but at the cost of losing the people they paid to acquire. Surface the clashes; design hybrid norms; let everyone keep something they value."
       },
       {
-        "label": "Step 5: Draft the Requirements Doc",
-        "question": "Write a draft Data Requirements Document (2-3 paragraphs + a table) covering:\n\n**Paragraph 1:** The business problem and success criteria\n**Paragraph 2:** Data sources and access assumptions\n**Table:** At minimum 5 metrics with columns: Metric Name | Definition | Formula | Source | Refresh Rate | Owner\n\nThis is what you'd send to Marcus for review before handing off to the engineering team.",
-        "hint": "The requirements doc is your deliverable — it needs to be precise enough for a developer to build from, but readable enough for Marcus to validate. If Marcus can't confirm it's what he wanted, the engineer will build the wrong thing."
+        "label": "Step 5: Difficult Stakeholder Profiles",
+        "question": "From your stakeholder list, predict 3 stakeholders who'll become 'difficult' (using the four difficult-stakeholder types: Resistor, Over-Involved, Ghost, Scope Creeper). For each:\n\n- **Name them** (specific role from the scenario)\n- **Type** (which of the four)\n- **Why they'll behave that way** (the underlying motivation)\n- **What it'll look like in practice** (specific behaviors)\n- **Your engagement strategy** (what you'll do early to redirect)\n\nDon't pick 'easy' targets like the disengaged Riley type. Pick the senior, well-respected stakeholders whose resistance will be sophisticated and political.\n\nExamples of who might become difficult:\n- Meridian's CTO (Resistor — feels professional threat from Devi's tech)\n- A Meridian sales VP (Scope Creeper — will keep adding 'one more requirement' to delay migration)\n- PulseFlow's former lead engineer (Ghost — disengages mentally before quitting formally)\n- A senior Meridian engineer (Over-Involved — wants to be in every architecture meeting)",
+        "hint": "Difficult senior stakeholders rarely announce themselves with overt opposition. They use process — adding requirements, demanding more analysis, calling more meetings, raising concerns just before decisions. Recognize the pattern; it's a stalling signal more than a real concern."
+      },
+      {
+        "label": "Step 6: The 90-Day Communication Plan",
+        "question": "Design the communication plan for the first 90 days. Cover at least 5 audience groups, with detail on each:\n\n- **Audience**\n- **Day-1 message** (what they hear immediately)\n- **Days 2–30 cadence** (early integration phase)\n- **Days 31–60 cadence** (when reality starts hitting)\n- **Days 61–90 cadence** (when first changes are visible)\n- **Channel(s)** (Email? All-hands? 1:1? Town hall? Slack?)\n- **Owner** (who delivers it — you, the COO, the CEO, Devi, the CTO?)\n- **Risk if missed** (what happens if this audience doesn't get this comm?)\n\nAudiences to cover:\n- All Meridian employees\n- All PulseFlow employees\n- Meridian's customer base (hospitals)\n- PulseFlow's customer base\n- The board\n- The press\n- Industry analysts and competitors (silent message via your public actions)\n\nSpecific messages matter more than vague reassurance. 'No layoffs in year 1' is specific. 'We value our people' is meaningless.",
+        "hint": "Bad M&A integrations have weekly all-hands with vague reassurances. Great M&A integrations have differentiated communication for differentiated audiences. The Meridian engineers need different messages than the PulseFlow customers — and giving them the same message at the wrong cadence breaks trust."
+      },
+      {
+        "label": "Step 7: Decision Authority Map",
+        "question": "Build a RACI for the 5 most consequential decisions in the first year. For each:\n\n- **Decision** (specific, not 'integrate the products')\n- **Responsible** (does the work)\n- **Accountable** (owns the outcome)\n- **Consulted** (must be heard before decision)\n- **Informed** (told after)\n- **Time pressure** (when must it be made)\n\nLikely decisions:\n1. Which engineering tooling to standardize on (everyone has opinions)\n2. Pricing for the merged product (sales commission implications)\n3. Whether to sunset Meridian's legacy product, and when\n4. The technical architecture for migration (cloud-only? Hybrid? Phased?)\n5. Org structure (who reports to whom, who stays, who's redundant)\n\nThis RACI prevents the most common M&A failure: decisions made without all the right stakeholders having had input.",
+        "hint": "Each decision has political weight. The 'who consulted' choices are not neutral. Including the Meridian CTO in #1 (tooling) but not in #4 (architecture) is a political signal. Be deliberate about every C and I."
+      },
+      {
+        "label": "Step 8: Risk and Mitigation Register",
+        "question": "Identify the top 8 stakeholder-related risks. For each:\n\n- **Risk** (specific failure scenario)\n- **Likelihood** (Low / Medium / High — and why)\n- **Impact if it happens** (revenue, team, timeline, reputation)\n- **Trigger / early warning signs** (what tells you it's starting)\n- **Mitigation** (proactive — what you do to reduce likelihood)\n- **Contingency** (reactive — what you do if it happens anyway)\n\nLikely risks:\n- Devi quits within 6 months\n- Multiple PulseFlow engineers quit in a wave\n- A Meridian customer churns publicly during migration\n- The CTO and Devi can't co-exist; one has to go\n- Compliance review delays cloud migration by 6+ months\n- Sales reps refuse to sell the new product (commission structure misalignment)\n- Press/social media narrative turns negative ('big-co absorbs cool startup')\n- Boardroom politics (one investor publicly criticizes the integration speed)\n\nA risk register isn't a checklist; it's a living document. Review monthly.",
+        "hint": "Stakeholder risks are typically more severe than technical risks in M&A. A perfectly executed technical migration with a destroyed team is still a failed integration. Most successful integrations actually slow down technical work to keep people."
+      },
+      {
+        "label": "Step 9: Sample Communication Artifacts",
+        "question": "Write three actual communication artifacts:\n\n**1. The Day-1 all-hands email from the CEO** (under 300 words). Address both Meridian and PulseFlow audiences. Be specific about what changes immediately, what doesn't, and what's TBD. Be honest about uncertainty.\n\n**2. The internal Slack message from the COO to PulseFlow engineers** (under 150 words). More casual. Address the elephant in the room (job security, autonomy, tooling).\n\n**3. The customer-facing announcement to Meridian's hospital customers** (under 250 words). Reassure on continuity. Tease the future without promising.\n\nThese aren't templates. They're the actual emails. Word them carefully — every phrase carries meaning.",
+        "hint": "Crafting messages that are simultaneously honest, reassuring, and specific is the hardest skill in stakeholder management. Vague reassurance breeds suspicion. Specific timelines you can't keep break trust. The middle path: name what's certain, name what's TBD, name when more info is coming, and stick to what you said."
+      },
+      {
+        "label": "Step 10: Self-Critique and Open Questions",
+        "question": "Read your work in Steps 1–9. Then answer:\n\n1. **Which stakeholder did you under-engage?** (Who would say 'I wasn't involved enough' if this fails?)\n2. **What political dynamic did you avoid?** (What's the uncomfortable truth your plan dances around?)\n3. **Where's the timeline most fragile?** (Which milestone has the highest risk of slipping?)\n4. **What success metric have you NOT defined?** (How would you know if your stakeholder management is working?)\n5. **What would you do differently if the budget doubled?** (What constraints are limiting your plan?)\n6. **What would you do if the timeline halved?** (What do you cut first under pressure?)\n7. **Three questions you'd ask the COO** that would meaningfully change your plan based on the answers\n\nFinish with: a one-paragraph 'pre-mortem' — written as if it's 12 months later and the integration FAILED. What's the headline reason? Could you have prevented it?\n\nPre-mortems are the senior BA's secret weapon. Imagining failure surfaces risks you've subconsciously dismissed. Most beginner BAs avoid pre-mortems because they feel pessimistic. Senior BAs do them religiously because they prevent disasters.",
+        "hint": "Self-critique on a complex project is brutal but invaluable. The questions you can't answer reveal where your plan is weakest. The pre-mortem narrative reveals your gut sense of what'll really go wrong — your subconscious risk assessment, made explicit."
       }
     ]
   }

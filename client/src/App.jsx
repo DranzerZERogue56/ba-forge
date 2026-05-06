@@ -10,6 +10,8 @@ import CaseStudies from './pages/CaseStudies';
 import CaseDetail from './pages/CaseDetail';
 import Exercises from './pages/Exercises';
 import ExerciseDetail from './pages/ExerciseDetail';
+import BitBooks from './pages/BitBooks';
+import BitBookDetail from './pages/BitBookDetail';
 import LearningPath from './pages/LearningPath';
 import { api } from './api';
 
@@ -49,6 +51,8 @@ export default function App() {
             <Route path="/cases/:id" element={<CaseDetail onComplete={handleXpEarned} />} />
             <Route path="/exercises" element={<Exercises />} />
             <Route path="/exercises/:id" element={<ExerciseDetail onComplete={handleXpEarned} />} />
+            <Route path="/bitbooks" element={<BitBooks />} />
+            <Route path="/bitbooks/:id" element={<BitBookDetail onComplete={handleXpEarned} />} />
             <Route path="/learning-path" element={<LearningPath progress={progress} />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

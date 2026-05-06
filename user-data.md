@@ -1,6 +1,6 @@
 # BA Forge — User Learning Profile
 
-*Last updated: Monday, May 4, 2026*
+*Last updated: Wednesday, May 6, 2026*
 
 ---
 
@@ -11,7 +11,7 @@
 | Level | BA Apprentice (Level 2) |
 | XP | 325 |
 | Streak | 1 day(s) |
-| Items Completed | 1 / 16 |
+| Items Completed | 1 / 22 |
 
 ---
 
@@ -41,6 +41,11 @@
 
 ---
 
+## 📘 Bit-Books (0 / 1)
+
+*No bit-books completed yet.*
+
+
 ## ⚡ Exercise Responses
 
 *No exercise responses yet.*
@@ -64,9 +69,18 @@
 - **The Merger Minefield** (Stakeholder Management, +175 XP)
 
 ### Exercises
+- **First Map: Ordering a Pizza** (Process Modeling, +75 XP)
 - **Map the Coffee Shop** (Process Modeling, +125 XP)
-- **Stakeholder Detective** (Stakeholder Management, +125 XP)
+- **Deep Dive: Hospital ER Triage** (Process Modeling, +250 XP)
+- **First Numbers: Coffee Shop Sales** (Data Analysis, +75 XP)
 - **The Requirements Interview** (Data Analysis, +150 XP)
+- **Deep Dive: The Multi-Source Customer Mystery** (Data Analysis, +250 XP)
+- **First Stakeholders: Group Project Roles** (Stakeholder Management, +75 XP)
+- **Stakeholder Detective** (Stakeholder Management, +125 XP)
+- **Deep Dive: The Acquired Startup** (Stakeholder Management, +250 XP)
+
+### Bit-Books
+- **Building Your First BPMN Diagram** (Process Modeling, +300 XP)
 
 ---
 

@@ -10,6 +10,7 @@ export default function Sidebar({ progress }) {
     { to: '/lessons', icon: '📖', label: 'Lessons' },
     { to: '/cases', icon: '📋', label: 'Case Studies' },
     { to: '/exercises', icon: '⚡', label: 'Exercises' },
+    { to: '/bitbooks', icon: '📘', label: 'Bit-Books' },
     { to: '/learning-path', icon: '🗺️', label: 'Learning Path' },
   ];
 
@@ -18,10 +19,11 @@ export default function Sidebar({ progress }) {
     return location.pathname.startsWith(to);
   };
 
-  const totalItems = 10 + 3 + 3;
+  const totalItems = 10 + 3 + 9 + 1; // lessons + cases + exercises + bitbooks
   const completed = (progress?.completedLessons?.length || 0) +
                     (progress?.completedCases?.length || 0) +
-                    (progress?.completedExercises?.length || 0);
+                    (progress?.completedExercises?.length || 0) +
+                    (progress?.completedBitBooks?.length || 0);
 
   return (
     <aside className="sidebar">

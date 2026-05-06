@@ -1,0 +1,22 @@
+{
+  "bb-bpmn-builder": {
+    "responses": {
+      "p2-r1": {
+        "step": 0,
+        "savedAt": "2026-05-06T21:36:50.199Z"
+      },
+      "p1-pledge": {
+        "accepted": true,
+        "submitted": true,
+        "acceptedAt": "2026-05-06T21:58:55.395Z",
+        "savedAt": "2026-05-06T21:58:55.403Z"
+      }
+    },
+    "currentPage": 0,
+    "meta": {
+      "pledgeAcceptedAt": "2026-05-06T21:58:55.403Z",
+      "lastEventAt": "2026-05-06T21:59:06.253Z",
+      "copyAttempts": 1
+    }
+  }
+}

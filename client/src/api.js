@@ -21,6 +21,13 @@ export const api = {
   saveExerciseResponse: (id, promptIndex, response) =>
     post(`/exercises/${id}/response`, { promptIndex, response }),
   completeExercise: (id) => post(`/exercises/${id}/complete`),
+  getBitBooks: () => get('/bitbooks'),
+  getBitBook: (id) => get(`/bitbooks/${id}`),
+  saveBitBookResponse: (id, activityId, response, currentPage) =>
+    post(`/bitbooks/${id}/response`, { activityId, response, currentPage }),
+  recordBitBookEvent: (id, metaUpdate) =>
+    post(`/bitbooks/${id}/response`, { metaUpdate }),
+  completeBitBook: (id) => post(`/bitbooks/${id}/complete`),
   getLearningPath: () => get('/learning-path'),
   getGeneratedLessons: () => get('/generated-lessons'),
   getUserData: () => get('/user-data'),

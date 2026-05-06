@@ -126,8 +126,9 @@ export default function Dashboard({ progress }) {
               {[
                 { label: 'Lessons Done', value: progress.completedLessons?.length || 0, total: 10, icon: '📖' },
                 { label: 'Cases Done', value: progress.completedCases?.length || 0, total: 3, icon: '📋' },
-                { label: 'Exercises Done', value: progress.completedExercises?.length || 0, total: 3, icon: '⚡' },
-                { label: 'Badges Earned', value: badges.length, total: 8, icon: '🏅' },
+                { label: 'Exercises Done', value: progress.completedExercises?.length || 0, total: 9, icon: '⚡' },
+                { label: 'Bit-Books Done', value: progress.completedBitBooks?.length || 0, total: 1, icon: '📘' },
+                { label: 'Badges Earned', value: badges.length, total: 9, icon: '🏅' },
               ].map(s => (
                 <div key={s.label} className="card" style={{ padding: '14px 16px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

@@ -25,6 +25,10 @@ function generateUserDataMd() {
   const responses = fs.existsSync(responsesPath) ? readData('exercise-responses.json') : [];
   const notesPath = dataPath('notes.json');
   const notes = fs.existsSync(notesPath) ? readData('notes.json') : { content: '' };
+  const bitbooksPath = dataPath('bitbooks.json');
+  const bitbooks = fs.existsSync(bitbooksPath) ? readData('bitbooks.json') : [];
+  const bbProgressPath = dataPath('bitbook-progress.json');
+  const bbProgress = fs.existsSync(bbProgressPath) ? readData('bitbook-progress.json') : {};
 
   const now = new Date().toLocaleDateString('en-US', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
@@ -33,7 +37,8 @@ function generateUserDataMd() {
   let md = `# BA Forge — User Learning Profile\n\n*Last updated: ${now}*\n\n---\n\n`;
 
   // Status table
-  const totalDone = progress.completedLessons.length + progress.completedCases.length + progress.completedExercises.length;
+  const completedBitBooks = progress.completedBitBooks || [];
+  const totalDone = progress.completedLessons.length + progress.completedCases.length + progress.completedExercises.length + completedBitBooks.length;
   md += `## 📊 Current Status\n\n`;
   md += `| Field | Value |\n|-------|-------|\n`;
   md += `| Level | ${progress.levelName} (Level ${progress.level}) |\n`;
@@ -91,6 +96,69 @@ function generateUserDataMd() {
 
   md += `---\n\n`;
 
+  // Bit-book completions and short-answer responses
+  if (bitbooks.length) {
+    md += `## 📘 Bit-Books (${completedBitBooks.length} / ${bitbooks.length})\n\n`;
+    if (completedBitBooks.length === 0) {
+      md += `*No bit-books completed yet.*\n\n`;
+    } else {
+      completedBitBooks.forEach(id => {
+        const bb = bitbooks.find(b => b.id === id);
+        if (!bb) return;
+        md += `### ${bb.title}\n- **Topic:** ${bb.moduleLabel}\n- **XP Earned:** ${bb.xp}\n- **Activities:** ${bb.pages?.reduce((s,p) => s + (p.blocks?.filter(bl => bl.type !== 'text').length || 0), 0) || 0}\n\n`;
+      });
+    }
+
+    // Integrity log — paste/copy attempts across bit-books
+    const integrityRows = [];
+    Object.entries(bbProgress).forEach(([bbId, st]) => {
+      const bb = bitbooks.find(b => b.id === bbId);
+      if (!bb || !st.meta) return;
+      const m = st.meta;
+      if (m.pasteAttempts || m.copyAttempts || m.contextMenuAttempts) {
+        integrityRows.push({
+          title: bb.title,
+          paste: m.pasteAttempts || 0,
+          copy: m.copyAttempts || 0,
+          ctx: m.contextMenuAttempts || 0,
+          pledged: m.pledgeAcceptedAt || null,
+        });
+      }
+    });
+    if (integrityRows.length) {
+      md += `### 🛡️ Integrity Log\n\n`;
+      md += `*Tracking AI-shortcut attempts so you can spot patterns in your own engagement.*\n\n`;
+      md += `| Bit-Book | Paste blocks | Copy blocks | Right-click blocks | Pledged |\n`;
+      md += `|----------|-------------:|------------:|-------------------:|:-------:|\n`;
+      integrityRows.forEach(r => {
+        md += `| ${r.title} | ${r.paste} | ${r.copy} | ${r.ctx} | ${r.pledged ? '✓' : '—'} |\n`;
+      });
+      md += '\n';
+    }
+
+    // Short-answer responses across all bit-books — high value for personalization
+    const shortAnswers = [];
+    Object.entries(bbProgress).forEach(([bbId, st]) => {
+      const bb = bitbooks.find(b => b.id === bbId);
+      if (!bb) return;
+      Object.entries(st.responses || {}).forEach(([actId, resp]) => {
+        if (resp?.text) {
+          // Find activity prompt for context
+          let prompt = '';
+          bb.pages?.forEach(p => p.blocks?.forEach(bl => { if (bl.id === actId && bl.type === 'short-answer') prompt = bl.question; }));
+          if (prompt) shortAnswers.push({ bbTitle: bb.title, prompt, response: resp.text });
+        }
+      });
+    });
+    if (shortAnswers.length) {
+      md += `### Bit-Book Short-Answer Responses\n\n`;
+      shortAnswers.forEach(sa => {
+        md += `**[${sa.bbTitle}] ${sa.prompt}**\n\n${sa.response}\n\n---\n\n`;
+      });
+    }
+    md += '\n';
+  }
+
   // Exercise responses (most valuable for personalization)
   md += `## ⚡ Exercise Responses\n\n`;
   if (responses.length === 0) {
@@ -112,6 +180,7 @@ function generateUserDataMd() {
     lessons: lessons.filter(l => !progress.completedLessons.includes(l.id)),
     cases: cases.filter(c => !progress.completedCases.includes(c.id)),
     exercises: exercises.filter(e => !progress.completedExercises.includes(e.id)),
+    bitbooks: bitbooks.filter(b => !completedBitBooks.includes(b.id)),
   };
 
   md += `## 📚 Remaining Content\n\n`;
@@ -131,6 +200,12 @@ function generateUserDataMd() {
   if (remaining.exercises.length) {
     md += `### Exercises\n`;
     remaining.exercises.forEach(e => { md += `- **${e.title}** (${e.moduleLabel}, +${e.xp} XP)\n`; });
+    md += '\n';
+  }
+
+  if (remaining.bitbooks.length) {
+    md += `### Bit-Books\n`;
+    remaining.bitbooks.forEach(b => { md += `- **${b.title}** (${b.moduleLabel}, +${b.xp} XP)\n`; });
     md += '\n';
   }
 
@@ -289,6 +364,80 @@ app.post('/api/exercises/:id/complete', (req, res) => {
   res.json({ progress, xpEarned });
 });
 
+// ── BIT-BOOKS ─────────────────────────────────────────────────────────────────
+
+app.get('/api/bitbooks', (req, res) => {
+  const bitbooks = readData('bitbooks.json');
+  const progress = readData('progress.json');
+  const completed = progress.completedBitBooks || [];
+  res.json(bitbooks.map(({ pages, ...b }) => ({
+    ...b,
+    pageCount: pages?.length || 0,
+    activityCount: pages?.reduce((s, p) => s + (p.blocks?.filter(bl => bl.type !== 'text').length || 0), 0) || 0,
+    completed: completed.includes(b.id),
+  })));
+});
+
+app.get('/api/bitbooks/:id', (req, res) => {
+  const bb = readData('bitbooks.json').find(b => b.id === req.params.id);
+  if (!bb) return res.status(404).json({ error: 'Not found' });
+  const progress = readData('progress.json');
+  const allBbProgress = readData('bitbook-progress.json');
+  res.json({
+    ...bb,
+    completed: (progress.completedBitBooks || []).includes(bb.id),
+    state: allBbProgress[bb.id] || { responses: {}, currentPage: 0 }
+  });
+});
+
+// Save a single activity response (incremental) + meta updates
+app.post('/api/bitbooks/:id/response', (req, res) => {
+  const bb = readData('bitbooks.json').find(b => b.id === req.params.id);
+  if (!bb) return res.status(404).json({ error: 'Not found' });
+  const { activityId, response, currentPage, metaUpdate } = req.body;
+
+  const all = readData('bitbook-progress.json');
+  if (!all[bb.id]) all[bb.id] = { responses: {}, currentPage: 0, meta: {} };
+  if (!all[bb.id].meta) all[bb.id].meta = {};
+
+  if (activityId) all[bb.id].responses[activityId] = { ...response, savedAt: new Date().toISOString() };
+  if (typeof currentPage === 'number') all[bb.id].currentPage = currentPage;
+
+  if (metaUpdate) {
+    const m = all[bb.id].meta;
+    if (metaUpdate.incrementPaste) m.pasteAttempts = (m.pasteAttempts || 0) + 1;
+    if (metaUpdate.incrementCopy) m.copyAttempts = (m.copyAttempts || 0) + 1;
+    if (metaUpdate.incrementContextMenu) m.contextMenuAttempts = (m.contextMenuAttempts || 0) + 1;
+    if (metaUpdate.pledgeAccepted) m.pledgeAcceptedAt = new Date().toISOString();
+    m.lastEventAt = new Date().toISOString();
+  }
+
+  writeData('bitbook-progress.json', all);
+  // Skip md regen on pure meta updates (paste-storms) to reduce churn
+  if (activityId || metaUpdate?.pledgeAccepted) generateUserDataMd();
+  res.json({ saved: true, state: all[bb.id] });
+});
+
+app.post('/api/bitbooks/:id/complete', (req, res) => {
+  const bb = readData('bitbooks.json').find(b => b.id === req.params.id);
+  if (!bb) return res.status(404).json({ error: 'Not found' });
+  const progress = readData('progress.json');
+  if (!progress.completedBitBooks) progress.completedBitBooks = [];
+  let xpEarned = 0;
+  if (!progress.completedBitBooks.includes(bb.id)) {
+    progress.completedBitBooks.push(bb.id);
+    progress.xp += bb.xp;
+    xpEarned = bb.xp;
+    progress.level = calculateLevel(progress.xp);
+    progress.levelName = getLevelName(progress.level);
+    progress.badges = checkBadges(progress);
+    updateStreak(progress);
+    writeData('progress.json', progress);
+    generateUserDataMd();
+  }
+  res.json({ progress, xpEarned });
+});
+
 // ── PROGRESS ──────────────────────────────────────────────────────────────────
 
 app.get('/api/progress', (req, res) => res.json(readData('progress.json')));
@@ -367,6 +516,7 @@ function checkBadges(progress) {
   if (modules.has('stakeholder-management')) add({ id: 'stakeholder-sage', name: 'Stakeholder Sage', icon: '🤝', desc: 'Mastered Stakeholder Management' });
   if (progress.completedCases.length >= 1) add({ id: 'case-cracker', name: 'Case Cracker', icon: '📋', desc: 'Completed first case study' });
   if (progress.completedExercises.length >= 1) add({ id: 'problem-solver', name: 'Problem Solver', icon: '⚡', desc: 'Completed first exercise' });
+  if ((progress.completedBitBooks || []).length >= 1) add({ id: 'bit-builder', name: 'Bit Builder', icon: '📘', desc: 'Completed first bit-book' });
   if (modules.size >= 3) add({ id: 'triple-threat', name: 'Triple Threat', icon: '🏆', desc: 'Mastered all 3 modules' });
   if (progress.streak >= 3) add({ id: 'on-fire', name: 'On Fire', icon: '🔥', desc: '3-day streak' });
   if (progress.streak >= 7) add({ id: 'dedicated', name: 'Dedicated', icon: '💎', desc: '7-day streak' });
