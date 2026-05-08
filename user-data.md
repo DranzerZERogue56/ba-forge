@@ -1,6 +1,6 @@
 # BA Forge — User Learning Profile
 
-*Last updated: Wednesday, May 6, 2026*
+*Last updated: Friday, May 8, 2026*
 
 ---
 
@@ -9,9 +9,9 @@
 | Field | Value |
 |-------|-------|
 | Level | BA Apprentice (Level 2) |
-| XP | 325 |
+| XP | 425 |
 | Streak | 1 day(s) |
-| Items Completed | 1 / 22 |
+| Items Completed | 2 / 22 |
 
 ---
 
@@ -22,7 +22,15 @@
 
 ---
 
-## ✅ Completed Lessons (1 / 10)
+## 📝 Personal Notes
+
+*Last edited: May 7, 2026, 12:19 PM*
+
+I want their to be a small assignment where I drag and drop images into the correct category for example. pm2 slide 2 about the event types and other things like that.
+
+---
+
+## ✅ Completed Lessons (2 / 10)
 
 ### What is Process Modeling?
 - **Module:** Process Modeling
@@ -32,6 +40,16 @@
   - Identify the four main types of process models and when each is best used
   - Recognize common beginner mistakes and how to avoid them
   - Identify the major process modeling tools used in industry
+
+### BPMN Fundamentals
+- **Module:** Process Modeling
+- **XP Earned:** 100
+- **Objectives Covered:**
+  - Identify and describe the three core BPMN element categories
+  - Explain the difference between exclusive, parallel, and inclusive gateways
+  - Recognize advanced event types (timers, errors, messages, signals)
+  - Read a BPMN diagram and translate it to plain English
+  - Identify common BPMN mistakes and avoid them in your own diagrams
 
 ---
 
@@ -45,6 +63,14 @@
 
 *No bit-books completed yet.*
 
+### 🛡️ Integrity Log
+
+*Tracking AI-shortcut attempts so you can spot patterns in your own engagement.*
+
+| Bit-Book | Paste blocks | Copy blocks | Right-click blocks | Pledged |
+|----------|-------------:|------------:|-------------------:|:-------:|
+| Building Your First BPMN Diagram | 0 | 1 | 0 | ✓ |
+
 
 ## ⚡ Exercise Responses
 
@@ -53,7 +79,6 @@
 ## 📚 Remaining Content
 
 ### Lessons
-- **BPMN Fundamentals** (Process Modeling, +100 XP)
 - **As-Is vs To-Be Analysis** (Process Modeling, +100 XP)
 - **Data Analysis for Business Analysts** (Data Analysis, +75 XP)
 - **Data Requirements & Documentation** (Data Analysis, +100 XP)

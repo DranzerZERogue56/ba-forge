@@ -539,7 +539,7 @@ app.get('*', (req, res) => {
 
 app.listen(PORT, () => {
   generateUserDataMd();
-  console.log(`\n🎯  BA Forge → http://localhost:${PORT}`);
+  console.log(`\n🎯  Build-a-BA → http://localhost:${PORT}`);
   console.log(`📄  User data → user-data.md`);
   console.log(`✨  Generated lessons → generated-lessons.md\n`);
 });

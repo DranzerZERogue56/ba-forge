@@ -28,7 +28,7 @@ export default function Sidebar({ progress }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        <h1>BA Forge</h1>
+        <h1>Build-a-BA</h1>
         <p>Business Analyst Training</p>
       </div>
 

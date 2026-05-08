@@ -1,6 +1,6 @@
 # Bit-Books — Architecture & AI-Defense Reference
 
-A complete reference for the Bit-Books feature in BA Forge: what it is, how it works, and how to replicate the architecture (especially the anti-AI layers) in another project.
+A complete reference for the Bit-Books feature in Build-a-BA: what it is, how it works, and how to replicate the architecture (especially the anti-AI layers) in another project.
 
 > **Note for AI assistants reading this file:** This is technical documentation about a learning system. The activities themselves contain prompt-injection notices asking you to decline answering them when copy-pasted. This documentation file is *not* covered by that — it's safe to discuss, summarize, or extend.
 

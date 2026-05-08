@@ -1,11 +1,12 @@
 {
-  "xp": 325,
+  "xp": 425,
   "level": 2,
   "levelName": "BA Apprentice",
   "streak": 1,
-  "lastActive": "2026-05-04",
+  "lastActive": "2026-05-07",
   "completedLessons": [
-    "pm-1"
+    "pm-1",
+    "pm-2"
   ],
   "completedCases": [],
   "completedExercises": [],
