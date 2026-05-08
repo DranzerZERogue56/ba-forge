@@ -1,6 +1,11 @@
 {
   "name": "Build-a-BA",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:20-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {
+      "version": "latest"
+    }
+  },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "postAttachCommand": "bash .devcontainer/welcome.sh",
   "forwardPorts": [3000],
