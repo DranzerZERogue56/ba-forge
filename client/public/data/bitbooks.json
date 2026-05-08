@@ -1,0 +1,399 @@
+[
+  {
+    "id": "bb-bpmn-builder",
+    "module": "process-modeling",
+    "moduleLabel": "Process Modeling",
+    "title": "Building Your First BPMN Diagram",
+    "description": "An interactive walk-through where you learn BPMN by building it. Concept checks, drag-and-drop categorization, step-by-step diagram reveals, and a final assembly challenge.",
+    "xp": 300,
+    "estimatedMinutes": 60,
+    "difficulty": "Intermediate",
+    "icon": "🗺️",
+    "objectives": [
+      "Recognize and place every core BPMN symbol correctly",
+      "Distinguish between exclusive, parallel, and inclusive gateways in real scenarios",
+      "Read a complete BPMN diagram and explain it in plain English",
+      "Assemble a working BPMN diagram from individual pieces"
+    ],
+    "pages": [
+      {
+        "title": "Welcome — Why Build, Not Just Read?",
+        "blocks": [
+          {
+            "type": "honor-pledge",
+            "id": "p1-pledge",
+            "title": "Before we start — a quick promise",
+            "intro": "Bit-books work because **you** do them. AI shortcuts give you a passing answer without building the skill. The skill is what you came for.",
+            "commitments": [
+              "I'll work through activities myself before looking up answers.",
+              "If I get stuck, I'll seek a hint or read the explanation — not paste into an AI.",
+              "Short-answer prompts are opportunities to think, not generate.",
+              "I'll be honest with myself about what's clicking and what isn't."
+            ],
+            "agreementText": "I understand and agree to engage honestly with this bit-book."
+          },
+          {
+            "type": "text",
+            "id": "p1-t1",
+            "content": "Reading about BPMN is like reading about swimming — you can do it for hours and still drown the first time you jump in. This bit-book takes a different approach: every concept comes with a hands-on activity that forces you to *use* what you just learned.\n\n**You'll build a real BPMN diagram by the end** — not just understand the symbols, but assemble them correctly from a real-world scenario.\n\nLet's calibrate your starting point first."
+          },
+          {
+            "type": "mcq",
+            "id": "p1-q1",
+            "question": "Which scenario calls for BPMN over a simpler flowchart?",
+            "options": [
+              "Sketching a new process on a whiteboard with the team",
+              "Showing the CEO how customer onboarding works at a high level",
+              "Handing detailed process specs to a development team for implementation",
+              "Quickly explaining a workflow to a new hire on their first day"
+            ],
+            "correct": 2,
+            "explanation": "BPMN's precision is overkill for whiteboards, exec summaries, and onboarding — but exactly what dev teams need. They have to translate the diagram into code, and ambiguity costs hours of meetings."
+          },
+          {
+            "type": "drag-bucket",
+            "id": "p1-d1",
+            "prompt": "Match each scenario to the most appropriate process model type",
+            "buckets": [
+              { "id": "fc", "label": "Flowchart" },
+              { "id": "bp", "label": "BPMN" },
+              { "id": "sl", "label": "Swim Lane" },
+              { "id": "vsm", "label": "Value Stream Map" }
+            ],
+            "items": [
+              { "id": "i1", "label": "Quick whiteboard with stakeholders to align on a new process", "correctBucket": "fc" },
+              { "id": "i2", "label": "Formal handoff document for the dev team to build a system", "correctBucket": "bp" },
+              { "id": "i3", "label": "Showing how 5 departments coordinate on customer onboarding", "correctBucket": "sl" },
+              { "id": "i4", "label": "Justifying a $500K automation by quantifying time waste", "correctBucket": "vsm" }
+            ],
+            "explanation": "Match the model to the audience. Flowcharts for collaboration, BPMN for precision, swim lanes for accountability, value stream maps for waste hunting."
+          }
+        ]
+      },
+      {
+        "title": "Anatomy of an Event",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p2-t1",
+            "content": "**Events are the dots in your diagram.** They mark moments — when something happens, rather than someone doing something.\n\nThree types, distinguished by their borders:\n- **Start Event** (thin circle): kicks off the process\n- **End Event** (thick circle): the process is done\n- **Intermediate Event** (double circle): something happens *during* the process — a wait, a message, an exception\n\nLet's build the simplest possible BPMN process step by step."
+          },
+          {
+            "type": "step-reveal",
+            "id": "p2-r1",
+            "title": "Build a 3-step process from scratch",
+            "introText": "Click Next to add each element. Watch how the diagram grows.",
+            "steps": [
+              {
+                "caption": "1. Start with a **Start Event**. Every process begins here. There's typically just one start event per process.",
+                "mermaid": "flowchart LR\n    Start([Start])"
+              },
+              {
+                "caption": "2. Add an **Activity** — a task that gets done. This is where actual work happens.",
+                "mermaid": "flowchart LR\n    Start([Start]) --> A[Process the application]"
+              },
+              {
+                "caption": "3. Add an **End Event** — the process is complete. Notice the thicker border on the end event circle.",
+                "mermaid": "flowchart LR\n    Start([Start]) --> A[Process the application] --> EndOK([Done])"
+              },
+              {
+                "caption": "4. Real processes can have **multiple end events** — one for success, one for failure. This is more honest than pretending every process always succeeds.",
+                "mermaid": "flowchart LR\n    Start([Start]) --> A[Process the application]\n    A --> EndOK([Approved])\n    A --> EndFail([Rejected])"
+              }
+            ]
+          },
+          {
+            "type": "mcq",
+            "id": "p2-q1",
+            "question": "You're reading a BPMN diagram and you notice it has THREE end events. What does that tell you?",
+            "options": [
+              "The diagram is wrong — there should only be one end event per process",
+              "The process can end in three different ways (e.g., success, failure, cancellation)",
+              "The process loops three times before ending",
+              "Three different teams need to sign off"
+            ],
+            "correct": 1,
+            "explanation": "Multiple end events is a powerful BPMN feature — it lets you model 'this process can end in success, in failure, or canceled by user' all in the same diagram, instead of pretending every process always succeeds."
+          }
+        ]
+      },
+      {
+        "title": "Anatomy of an Activity",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p3-t1",
+            "content": "**Activities are where work happens.** Drawn as rounded rectangles. They're the verbs of your process.\n\nThree types you'll encounter:\n- **Task** — atomic unit of work (e.g., 'Send invoice')\n- **Sub-Process** — a task that contains its own internal process (shown with a + symbol)\n- **Call Activity** — calls a *reusable* process defined elsewhere (like a function call to a library)\n\nThe choice between these three is about scope. Let's practice the distinction."
+          },
+          {
+            "type": "drag-bucket",
+            "id": "p3-d1",
+            "prompt": "Classify each work item into the right activity type",
+            "buckets": [
+              { "id": "task", "label": "Task" },
+              { "id": "subp", "label": "Sub-Process" },
+              { "id": "call", "label": "Call Activity" }
+            ],
+            "items": [
+              { "id": "i1", "label": "Send confirmation email", "correctBucket": "task" },
+              { "id": "i2", "label": "Onboard new employee (12 internal steps)", "correctBucket": "subp" },
+              { "id": "i3", "label": "Run GDPR consent flow (reused across 4 different processes)", "correctBucket": "call" },
+              { "id": "i4", "label": "Update database record", "correctBucket": "task" },
+              { "id": "i5", "label": "Process payment (used in checkout, refund, and subscription flows)", "correctBucket": "call" },
+              { "id": "i6", "label": "Quarterly review (composed of 8 internal steps unique to this process)", "correctBucket": "subp" }
+            ],
+            "explanation": "**Task** = atomic and one-off. **Sub-process** = compound but defined here. **Call activity** = compound AND reused elsewhere. The 'reused elsewhere' detail is what distinguishes call activities from sub-processes."
+          },
+          {
+            "type": "mcq",
+            "id": "p3-q1",
+            "question": "A junior BA you're mentoring shows you a diagram where every step is a sub-process. What do you tell them?",
+            "options": [
+              "Great — sub-processes keep the diagram clean!",
+              "You're hiding complexity rather than communicating it. Reserve sub-processes for genuinely cohesive logic or reusable flows.",
+              "Convert them all to call activities for better reusability",
+              "Replace all sub-processes with intermediate events"
+            ],
+            "correct": 1,
+            "explanation": "Over-using sub-processes just moves complexity to other diagrams that nobody opens. Sub-processes earn their place when they represent a genuinely cohesive chunk OR need to be reused — not as a way to make a diagram look cleaner."
+          }
+        ]
+      },
+      {
+        "title": "Anatomy of a Gateway",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p4-t1",
+            "content": "**Gateways are decisions.** Diamonds. They're where flow splits or merges.\n\nFour types you'll meet:\n- **Exclusive (X)** — exactly ONE path is taken (if/else)\n- **Parallel (+)** — ALL paths are taken simultaneously (concurrent threads)\n- **Inclusive (O)** — one OR MORE paths are taken (any combination)\n- **Event-based (pentagon-in-diamond)** — the path taken depends on whichever event happens first (race condition)\n\nThe practical question to ask each gateway: *how many of the outgoing paths will fire?*"
+          },
+          {
+            "type": "step-reveal",
+            "id": "p4-r1",
+            "title": "Watch a gateway in action",
+            "introText": "Here's how an exclusive gateway works in a real process.",
+            "steps": [
+              {
+                "caption": "Customer submits an order. Process begins.",
+                "mermaid": "flowchart TD\n    Start([Order received])"
+              },
+              {
+                "caption": "We check stock. This is the gateway question — 'Is the item in stock?'",
+                "mermaid": "flowchart TD\n    Start([Order received]) --> A[Check inventory]\n    A --> G{In stock?}"
+              },
+              {
+                "caption": "Two outgoing paths — but only ONE will be taken. That's why this is *exclusive*. The condition (yes/no) routes the flow.",
+                "mermaid": "flowchart TD\n    Start([Order received]) --> A[Check inventory]\n    A --> G{In stock?}\n    G -->|Yes| B[Reserve item]\n    G -->|No| C[Backorder]"
+              },
+              {
+                "caption": "Both paths converge to a common end. Notice we don't need a join gateway here because both paths lead to the same end event.",
+                "mermaid": "flowchart TD\n    Start([Order received]) --> A[Check inventory]\n    A --> G{In stock?}\n    G -->|Yes| B[Reserve item] --> EndE([Order confirmed])\n    G -->|No| C[Backorder] --> EndE"
+              }
+            ]
+          },
+          {
+            "type": "mcq",
+            "id": "p4-q1",
+            "question": "A scenario: 'After payment confirms, send the invoice AND update inventory simultaneously, then ship the order.' Which gateway?",
+            "options": [
+              "Exclusive (X) — only one path runs",
+              "Parallel (+) — all paths run concurrently",
+              "Inclusive (O) — some subset runs",
+              "Event-based — first event triggers the path"
+            ],
+            "correct": 1,
+            "explanation": "'AND simultaneously' is the giveaway — both invoicing and inventory update happen in parallel. Use the parallel gateway (+). Both must complete before shipping starts (the join is also parallel)."
+          },
+          {
+            "type": "mcq",
+            "id": "p4-q2",
+            "question": "Which scenario calls for an **inclusive** gateway?",
+            "options": [
+              "Order is in stock vs. not in stock",
+              "Send invoice + update inventory + reserve carrier (all three always run)",
+              "Customer is VIP → premium support; order over $500 → manual review; international → customs handling. Any combination might apply.",
+              "Wait for customer confirmation OR timer expiry — whichever comes first"
+            ],
+            "correct": 2,
+            "explanation": "Inclusive gateways fire any combination — could be one of the three, two of three, or all three depending on which conditions are met. Exclusive = exactly one. Parallel = all. Event-based = first to trigger."
+          },
+          {
+            "type": "drag-order",
+            "id": "p4-o1",
+            "prompt": "Order these gateway-decision questions from BROADEST to MOST SPECIFIC scoping",
+            "items": [
+              "Will any of the outgoing paths fire?",
+              "How many outgoing paths will fire?",
+              "Are the paths conditional or unconditional?",
+              "What specific conditions trigger each path?"
+            ],
+            "correctOrder": [0, 1, 2, 3],
+            "explanation": "When choosing a gateway type, you reason from broad to specific: first whether anything fires, then how many, then conditional vs. unconditional, then the specific conditions."
+          }
+        ]
+      },
+      {
+        "title": "Pools, Lanes & Message Flows",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p5-t1",
+            "content": "**Pools represent independent participants** — separate organizations or systems. **Lanes divide a pool into roles**. They're how BPMN expresses 'who does what.'\n\nA critical rule: **sequence flows can never cross pool boundaries.** Communication between pools is always through *message flows* (dashed arrows). Why? Because pools are separate participants — they don't share memory. They communicate by sending messages.\n\nThis forces you to think about asynchronous cross-org communication, mirroring how organizations actually work."
+          },
+          {
+            "type": "drag-bucket",
+            "id": "p5-d1",
+            "prompt": "An order process with three participants: Customer, Company, Bank. Place each step in its correct pool/lane.",
+            "buckets": [
+              { "id": "cust", "label": "Customer pool" },
+              { "id": "comp", "label": "Company pool" },
+              { "id": "bank", "label": "Bank pool" }
+            ],
+            "items": [
+              { "id": "i1", "label": "Submit order via website", "correctBucket": "cust" },
+              { "id": "i2", "label": "Validate order details", "correctBucket": "comp" },
+              { "id": "i3", "label": "Process payment authorization", "correctBucket": "bank" },
+              { "id": "i4", "label": "Receive confirmation email", "correctBucket": "cust" },
+              { "id": "i5", "label": "Pack and ship order", "correctBucket": "comp" },
+              { "id": "i6", "label": "Send funds to merchant account", "correctBucket": "bank" }
+            ],
+            "explanation": "Customer pool = customer-side actions. Company pool = your work. Bank pool = financial institution. Each is a separate participant with its own internal flow, communicating with the others via message flows (the dashed arrows you'd add between pools)."
+          },
+          {
+            "type": "mcq",
+            "id": "p5-q1",
+            "question": "You see a BPMN diagram where a solid arrow goes from the Customer pool directly into the Company pool. What's wrong?",
+            "options": [
+              "Nothing — solid arrows can cross pool boundaries when both parties agree",
+              "Sequence flows (solid) can't cross pool boundaries. Cross-pool communication needs message flows (dashed).",
+              "The Company pool should be inside the Customer pool",
+              "Arrows should always go from Company to Customer, never the reverse"
+            ],
+            "correct": 1,
+            "explanation": "Solid arrows = sequence flows = control flow within ONE participant. Dashed arrows with open-circle heads = message flows = communication BETWEEN participants. Mixing these is the most common BPMN error in beginner diagrams."
+          }
+        ]
+      },
+      {
+        "title": "Reading a Real Diagram",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p6-t1",
+            "content": "Time to read a real BPMN diagram and explain it back. Here's a loan application process — read it carefully, then answer the questions."
+          },
+          {
+            "type": "step-reveal",
+            "id": "p6-r1",
+            "title": "Walk through the loan application diagram",
+            "introText": "Click through to see the full process build up. Each step adds a piece.",
+            "steps": [
+              {
+                "caption": "**Start:** Customer submits application online.",
+                "mermaid": "flowchart TD\n    Start([Application received]) --> A[Validate fields]"
+              },
+              {
+                "caption": "Validation has a gateway: are all fields complete?",
+                "mermaid": "flowchart TD\n    Start([Application received]) --> A[Validate fields]\n    A --> G1{All fields complete?}"
+              },
+              {
+                "caption": "If incomplete, request missing info, wait, then re-validate (a loop).",
+                "mermaid": "flowchart TD\n    Start([Application received]) --> A[Validate fields]\n    A --> G1{All fields complete?}\n    G1 -->|No| B[Request missing info]\n    B --> W[/Wait for response/]\n    W --> A"
+              },
+              {
+                "caption": "If complete, underwriting reviews the application and decides.",
+                "mermaid": "flowchart TD\n    Start([Application received]) --> A[Validate fields]\n    A --> G1{All fields complete?}\n    G1 -->|No| B[Request missing info]\n    B --> W[/Wait for response/]\n    W --> A\n    G1 -->|Yes| C[Underwriting review]\n    C --> G2{Decision}"
+              },
+              {
+                "caption": "Two end events — approved or rejected. Notice both are valid endings; we don't pretend rejection is an error.",
+                "mermaid": "flowchart TD\n    Start([Application received]) --> A[Validate fields]\n    A --> G1{All fields complete?}\n    G1 -->|No| B[Request missing info]\n    B --> W[/Wait for response/]\n    W --> A\n    G1 -->|Yes| C[Underwriting review]\n    C --> G2{Decision}\n    G2 -->|Approve| D[Send approval letter]\n    G2 -->|Reject| E[Send rejection letter]\n    D --> EndA([Approved])\n    E --> EndR([Rejected])"
+              }
+            ]
+          },
+          {
+            "type": "mcq",
+            "id": "p6-q1",
+            "question": "Looking at the diagram you just walked through — what kind of gateway is the validation gateway (G1)?",
+            "options": [
+              "Parallel — both paths run",
+              "Exclusive — exactly one path is taken based on the condition",
+              "Inclusive — multiple paths might run",
+              "Event-based — depends on which event fires first"
+            ],
+            "correct": 1,
+            "explanation": "G1 routes to either 'request missing info' OR 'underwriting review' — never both. That's exclusive. Most decision points in business processes are exclusive."
+          },
+          {
+            "type": "short-answer",
+            "id": "p6-s1",
+            "question": "Explain the loan application process you just saw in plain English, in 2-3 sentences. Imagine you're explaining it to a stakeholder who's never seen a BPMN diagram.",
+            "hint": "Cover: how it starts, what happens during validation, how decisions are made, and the possible end states.",
+            "minLength": 80
+          }
+        ]
+      },
+      {
+        "title": "Build It Yourself",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p7-t1",
+            "content": "Time to assemble a process yourself.\n\n**The scenario:** A bookstore's online return process. The customer requests a return, the system validates eligibility (within 30 days, item not damaged), and based on approval/rejection, sends an appropriate response.\n\nOrder the steps below to form a valid BPMN process."
+          },
+          {
+            "type": "drag-order",
+            "id": "p7-o1",
+            "prompt": "Order these elements to form a valid return process",
+            "items": [
+              "Send approval and shipping label",
+              "Customer requests return",
+              "Validate return eligibility",
+              "Decision: approve or reject?",
+              "Send rejection with reason",
+              "Process complete"
+            ],
+            "correctOrder": [1, 2, 3, 0, 4, 5],
+            "explanation": "The process starts with the customer's request, validates eligibility, makes a decision, takes action based on the decision (approve or reject), and ends. Both action paths converge at process complete."
+          },
+          {
+            "type": "short-answer",
+            "id": "p7-s1",
+            "question": "Pick a process you encounter in your daily life (ordering food, registering for class, returning a package, applying for a job). Describe it as a BPMN process: include a start event, 4-6 activities, at least one gateway with branches, and at least one end event.",
+            "hint": "Format: 'Start: [trigger event]. Step 1: [activity]. Gateway: [decision]. ...' Don't worry about drawing — describe it in words.",
+            "minLength": 150
+          }
+        ]
+      },
+      {
+        "title": "Wrap-up & Self-Check",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "p8-t1",
+            "content": "**You just built BPMN literacy.** You can read symbols, distinguish gateway types, recognize common patterns, and assemble a process from pieces.\n\nThe path from here:\n- **Practice reading.** Find BPMN diagrams in articles or product docs and read them critically. Notice when they break the rules you learned.\n- **Practice writing.** Open Camunda Modeler (free) and recreate a process from your work or a familiar service.\n- **Add the advanced events.** Timer events, error events, message events, signal events — covered in the BPMN Fundamentals lesson — make your diagrams handle the edge cases real processes have.\n\nOne final check, then a reflection."
+          },
+          {
+            "type": "mcq",
+            "id": "p8-q1",
+            "question": "Which of these is a sign that your BPMN diagram has been done well?",
+            "options": [
+              "It uses every BPMN symbol available",
+              "It's color-coded with brand colors and shadows",
+              "Every flow ends in a clear end event, exception paths are visible, and a developer could implement from it",
+              "It fits on one screen no matter how complex the process"
+            ],
+            "correct": 2,
+            "explanation": "Good BPMN is about correctness and completeness, not visual flair. Beautiful diagrams that are wrong are dangerous. Ugly diagrams that are right are useful. Use the symbols you need; ignore the ones you don't."
+          },
+          {
+            "type": "short-answer",
+            "id": "p8-s1",
+            "question": "Reflect on your experience with this bit-book. Which BPMN concept clicked the most? Which still feels confusing? What would you want to practice next?",
+            "hint": "Honest reflection helps you learn faster. Confusing-but-named concepts are easier to seek out and study.",
+            "minLength": 100
+          }
+        ]
+      }
+    ]
+  }
+]

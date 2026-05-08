@@ -188,13 +188,23 @@ function UserDataView({ content, progress }) {
         <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
           This file is auto-updated whenever you complete content or save exercise responses.
         </div>
-        <button
-          className="btn btn-ghost"
-          onClick={() => setShowRaw(r => !r)}
-          style={{ padding: '5px 12px', fontSize: '0.78rem' }}
-        >
-          {showRaw ? 'Rendered' : 'Raw Markdown'}
-        </button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            className="btn btn-ghost"
+            onClick={() => api.downloadUserData()}
+            style={{ padding: '5px 12px', fontSize: '0.78rem' }}
+            title="Download user-data.md to feed into Claude Code locally"
+          >
+            ⬇ Download Profile
+          </button>
+          <button
+            className="btn btn-ghost"
+            onClick={() => setShowRaw(r => !r)}
+            style={{ padding: '5px 12px', fontSize: '0.78rem' }}
+          >
+            {showRaw ? 'Rendered' : 'Raw Markdown'}
+          </button>
+        </div>
       </div>
 
       {showRaw ? (

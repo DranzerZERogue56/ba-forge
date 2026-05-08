@@ -29,11 +29,8 @@ export default function BitBookDetail({ onComplete }) {
       setMeta(prev => ({ ...prev, pledgeAcceptedAt: new Date().toISOString() }));
     }
     try {
-      await fetch('/api/bitbooks/' + id + '/response', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ activityId, response, currentPage: pageIdx, metaUpdate }),
-      });
+      await api.saveBitBookResponse(id, activityId, response, pageIdx);
+      if (metaUpdate) await api.recordBitBookEvent(id, metaUpdate);
     } catch { /* best effort */ }
   };
 
@@ -68,10 +65,7 @@ export default function BitBookDetail({ onComplete }) {
   const goToPage = async (newIdx) => {
     setPageIdx(newIdx);
     try {
-      await fetch('/api/bitbooks/' + id + '/response', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ currentPage: newIdx }),
-      });
+      await api.saveBitBookResponse(id, null, null, newIdx);
     } catch { /* ignore */ }
   };
 
